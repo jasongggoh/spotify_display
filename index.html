@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tanuki DJ</title>
+<meta name="claude:search" content="Shows what is playing on Spotify once connected. An interactive full-screen desk display for an old phone. A sleepy cartoon tanuki DJ dozes behind a turntable, wakes when touched and looks at the spot you touch. Tapping the record puts his headphones on and shows a sample now-playing card. Plum night scene with a big coral moon and a clock. A second scene has two original chipmunks: big sleepy Mochi guards a chestnut and tiny Kinako tries to steal it; with music on she creeps along the log as the song's progress bar and pops up with each new cover. A button turns the scene to landscape on an upright phone. Also: virtual pet, eye display, ambient screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tanuki DJ">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* Written for iOS 15 Safari: no light-dark(), no nesting, no filters or blends */
+:root{color-scheme:dark}
+html,body{height:100%;margin:0;background:#2b1730;overflow:hidden}
+body{position:fixed;top:0;left:0;right:0;bottom:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+svg{display:block;width:100%;height:100%;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:700}
+.big{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400}
+.soft{fill:#dcb3b4;font-weight:500}
+.fade{transition:opacity .5s}
+#wrap{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0}
+#turn,#swap{position:absolute;top:10px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#74304c;color:#ffe9d2;font:700 16px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;cursor:pointer;touch-action:manipulation;transition:opacity .8s}
+#turn{left:10px}#swap{right:10px}
+#turn:focus-visible,#swap:focus-visible{outline:3px solid #ffe9d2;outline-offset:2px}
+#link{position:absolute;bottom:12px;right:10px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#ffe9d2;color:#2b1730;font:700 16px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;cursor:pointer;touch-action:manipulation;display:none}
+#link:focus-visible{outline:3px solid #f0765a;outline-offset:2px}
+#note{position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:-webkit-fit-content;width:fit-content;max-width:86%;padding:9px 16px;border-radius:18px;background:#ffe9d2;color:#2b1730;font:700 15px/1.35 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s}
+#moon{transition:fill 1.2s}
+#deck:focus{outline:none}
+#deck:focus-visible #plate{stroke:#ffe9d2;stroke-width:4}
+#oeyes .shut{stroke:#f3e6d8}
+</style>
+</head>
+<body>
+<div id="wrap">
+<svg id="stage" aria-label="Tanuki DJ display">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1730"/><stop offset="1" stop-color="#4d2140"/></linearGradient>
+    <clipPath id="labelclip"><circle r="34"/></clipPath>
+    <clipPath id="artclip"><rect width="92" height="92" rx="8"/></clipPath>
+    <clipPath id="headclip"><use href="#skull"/></clipPath>
+  </defs>
+  <rect id="bg" fill="url(#sky)"/>
+  <g id="stars" fill="#dcb3b4"></g>
+
+  <g id="tanuki">
+    <circle id="moon" cx="0" cy="-205" r="150" fill="#9c4450"/>
+    <!-- body -->
+    <g id="body">
+      <path d="M-118 0C-122-88-84-150 0-150S122-88 118 0Z" fill="#7d5c4d"/>
+      <path d="M-62 0C-64-70-40-112 0-112S64-70 62 0Z" fill="#f1ddc0"/>
+    </g>
+    <!-- desk -->
+    <rect x="-1500" y="-84" width="3000" height="700" fill="#1b0e20"/>
+    <rect x="-1500" y="-84" width="3000" height="7" fill="#74304c"/>
+
+    <g id="head">
+      <g id="leaf"><path d="M0-84C-30-92-34-116-26-134C-8-132 8-116 0-84Z" fill="#86b04a"/><path d="M0-84C-4-100-12-116-24-131" fill="none" stroke="#5a7d2e" stroke-width="2.5"/></g>
+      <g id="earL"><circle cx="-80" cy="-68" r="31" fill="#3b2a2e"/><circle cx="-77" cy="-63" r="17" fill="#c98f7c"/></g>
+      <g id="earR"><circle cx="80" cy="-68" r="31" fill="#3b2a2e"/><circle cx="77" cy="-63" r="17" fill="#c98f7c"/></g>
+      <path id="skull" fill="#ab8468" d="M0-90C62-92 106-58 113-12C126 2 136 20 130 34C120 34 115 40 113 46C117 55 110 63 99 63C78 86 40 92 0 92S-78 86-99 63C-110 63-117 55-113 46C-115 40-120 34-130 34C-136 20-126 2-113-12C-106-58-62-92 0-90Z"/>
+      <g clip-path="url(#headclip)">
+        <path d="M150-60C118 20 90 70 20 100H160Z" fill="#8d6853"/>
+        <g id="face">
+          <path d="M-100-14C-84-48-30-52 0-22C30-52 84-48 100-14C80-6 30 0 0 6C-30 0-80-6-100-14Z" fill="#f1ddc0"/>
+          <ellipse cx="-56" cy="12" rx="44" ry="31" fill="#3b2a2e" transform="rotate(-24 -56 12)"/>
+          <ellipse cx="56" cy="12" rx="44" ry="31" fill="#3b2a2e" transform="rotate(24 56 12)"/>
+          <ellipse cx="0" cy="46" rx="45" ry="35" fill="#f1ddc0"/>
+          <g id="blush" fill="#f0765a" opacity="0"><ellipse cx="-78" cy="50" rx="17" ry="9"/><ellipse cx="78" cy="50" rx="17" ry="9"/></g>
+        </g>
+      </g>
+      <g id="feat">
+        <g id="browL"><ellipse cx="-44" cy="-34" rx="13" ry="6.5" fill="#6b4c40" transform="rotate(-12 -44 -34)"/></g>
+        <g id="browR"><ellipse cx="44" cy="-34" rx="13" ry="6.5" fill="#6b4c40" transform="rotate(12 44 -34)"/></g>
+        <g id="eyes"></g>
+        <path d="M0 36V50" stroke="#3b2a2e" stroke-width="3.5"/>
+        <path id="smile" d="M-19 47C-16 58-3 58 0 50C3 58 16 58 19 47" fill="none" stroke="#3b2a2e" stroke-width="3.5" stroke-linecap="round"/>
+        <path id="grin" d="M-15 53H15C14 73-14 73-15 53Z" fill="#8c2f3d" stroke="#3b2a2e" stroke-width="3.5" stroke-linejoin="round"/>
+        <ellipse id="snore" cx="0" cy="58" rx="6" ry="7" fill="#8c2f3d"/>
+        <g id="nose"><ellipse cx="0" cy="27" rx="15" ry="10.5" fill="#271a1e"/><ellipse cx="-4" cy="23" rx="5" ry="2.6" fill="#a08a8c"/></g>
+      </g>
+      <g id="phones">
+        <path d="M-117-6C-124-138 124-138 117-6" fill="none" stroke="#ffe9d2" stroke-width="11"/>
+        <rect x="-137" y="-36" width="33" height="64" rx="15" fill="#3fa79f"/><rect x="104" y="-36" width="33" height="64" rx="15" fill="#3fa79f"/>
+        <rect x="-110" y="-30" width="12" height="52" rx="6" fill="#1f5f63"/><rect x="98" y="-30" width="12" height="52" rx="6" fill="#1f5f63"/>
+      </g>
+    </g>
+    <g id="zs" class="big"><text class="big" font-size="20">z</text><text class="big" font-size="28">z</text><text class="big" font-size="36">z</text></g>
+
+    <!-- turntable: tap to play or pause -->
+    <g id="deck" role="button" tabindex="0" aria-label="Play or pause music">
+      <path d="M-128-62H128L142-6H-142Z" fill="#74304c"/><path d="M-142-6H142V14H-142Z" fill="#521f38"/>
+      <g transform="translate(-14 -35) scale(1 .27)">
+        <circle id="plate" r="96" fill="#120915"/>
+        <g id="disc">
+          <circle r="78" fill="none" stroke="#3a2340" stroke-width="3"/><circle r="60" fill="none" stroke="#3a2340" stroke-width="3"/>
+          <path d="M0 0L90-26A94 94 0 0 1 90 26ZM0 0L-90-26A94 94 0 0 0-90 26Z" fill="#46304c"/>
+          <circle id="label" r="34" fill="#f0765a"/><g id="labelart" clip-path="url(#labelclip)"></g><path d="M0 0L34 0A34 34 0 0 1 0 34Z" fill="#ffe9d2"/><circle r="5" fill="#120915"/>
+        </g>
+      </g>
+      <g id="arm"><path d="M112-48L66-30" stroke="#ffe9d2" stroke-width="5" stroke-linecap="round"/><circle cx="112" cy="-48" r="8" fill="#ffe9d2"/></g>
+    </g>
+    <g id="paws" fill="#3b2a2e"><ellipse id="pawL" cx="-146" cy="-74" rx="25" ry="17"/><ellipse id="pawR" cx="146" cy="-74" rx="25" ry="17"/></g>
+  </g>
+
+  <!-- second scene: Mochi (big, slate, sleepy) and Kinako (tiny, golden, a thief) -->
+  <g id="log" style="display:none">
+    <circle cx="40" cy="-262" r="72" fill="#ffe9d2"/><circle cx="66" cy="-284" r="13" fill="#efcdb8"/><circle cx="20" cy="-296" r="8" fill="#efcdb8"/>
+    <path d="M-1500 0V-130C-900-200-500-120-190-168C-60-190 60-120 200-160C420-220 800-130 1500-170V0Z" fill="#3a1a35"/>
+    <g id="sleeper">
+      <path d="M96-96C190-90 214-150 186-196C166-228 122-226 112-196C104-172 128-164 134-178C142-160 118-140 80-138Z" fill="#8d8a9c"/>
+      <path d="M118-108C170-112 188-152 168-186C160-200 142-204 132-196" fill="none" stroke="#3c3848" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-104-92C-104-160-40-188 28-186C100-184 140-146 138-92Z" fill="#8d8a9c"/>
+      <g fill="none" stroke-linecap="round"><path d="M-30-172C40-186 106-158 122-106" stroke="#3c3848" stroke-width="10"/><path d="M-34-158C34-172 90-148 104-106" stroke="#f3e6d8" stroke-width="9"/><path d="M-36-144C28-158 74-140 86-106" stroke="#3c3848" stroke-width="10"/></g>
+      <path d="M-150-122C-130-96-70-96-48-124L-44-104C-70-84-134-84-156-106Z" fill="#2c8a86"/>
+      <g id="ohead">
+        <circle cx="-42" cy="-46" r="17" fill="#6d6a7c"/><circle cx="42" cy="-46" r="17" fill="#6d6a7c"/><circle cx="-41" cy="-43" r="9" fill="#d9a3a0"/><circle cx="41" cy="-43" r="9" fill="#d9a3a0"/>
+        <path d="M0-58C38-58 58-36 62-8C86 4 88 42 60 52C38 60 20 57 0 57S-38 60-60 52C-88 42-86 4-62-8C-58-36-38-58 0-58Z" fill="#8d8a9c"/>
+        <path d="M-7-57H7L4-14H-4Z" fill="#3c3848"/>
+        <g id="ofeat">
+          <path d="M-60-8C-50-30-22-28-10-6C-22 2-48 4-60-8ZM60-8C50-30 22-28 10-6C22 2 48 4 60-8Z" fill="#f3e6d8"/>
+          <path d="M-66 4C-50-12-24-10-8 4C-24 20-50 18-66 4ZM66 4C50-12 24-10 8 4C24 20 50 18 66 4Z" fill="#3c3848"/>
+          <ellipse cx="-46" cy="31" rx="29" ry="19" fill="#f3e6d8"/><ellipse cx="46" cy="31" rx="29" ry="19" fill="#f3e6d8"/><ellipse cx="0" cy="30" rx="26" ry="19" fill="#f3e6d8"/>
+          <ellipse cx="-58" cy="30" rx="11" ry="6" fill="#e79a8c"/><ellipse cx="58" cy="30" rx="11" ry="6" fill="#e79a8c"/>
+          <g id="oeyes"></g>
+          <g id="obrows" stroke="#3c3848" stroke-width="5" stroke-linecap="round"><path d="M-46-22L-20-13"/><path d="M46-22L20-13"/></g>
+          <path d="M-8 18C-8 13 8 13 8 18C8 23 3 26 0 26S-8 23-8 18Z" fill="#a8505a"/>
+          <path id="osmile" d="M-11 32C-9 39-1 39 0 32C1 39 9 39 11 32" fill="none" stroke="#3c3848" stroke-width="3" stroke-linecap="round"/>
+          <path id="ofrown" d="M-10 40C-5 33 5 33 10 40" fill="none" stroke="#3c3848" stroke-width="3" stroke-linecap="round"/>
+          <ellipse id="osnore" cx="0" cy="36" rx="5" ry="5.5" fill="#8c2f3d"/>
+        </g>
+      </g>
+    </g>
+    <g id="snack"><path d="M0-25C6-16 27-12 27 6C27 18 14 22 0 22S-27 18-27 6C-27-12-6-16 0-25Z" fill="#7a3226"/><path d="M-26 9C-14 3 14 3 26 9C24 19 12 22 0 22S-24 19-26 9Z" fill="#d9a877"/><path d="M-15-4C-12-9-8-11-5-13" stroke="#c4705a" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+    <g fill="#6d6a7c"><ellipse cx="-6" cy="-108" rx="19" ry="11"/><ellipse cx="62" cy="-108" rx="19" ry="11"/></g>
+    <g id="thief">
+      <circle r="46" cy="-18" fill="transparent"/>
+      <path d="M14 16C46 20 54-10 40-34C34-46 20-42 22-30C26-14 24-2 8 4Z" fill="#c98a34"/><path d="M26 10C40 4 42-14 34-30" fill="none" stroke="#7d4a1f" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="6" rx="20" ry="21" fill="#e9b04e"/><ellipse cx="0" cy="10" rx="12" ry="15" fill="#fff3dc"/>
+      <g id="tlegs" fill="#c98a34"><ellipse cx="-11" cy="25" rx="9" ry="5"/><ellipse cx="11" cy="25" rx="9" ry="5"/></g>
+      <circle cx="-17" cy="-45" r="8" fill="#c98a34"/><circle cx="17" cy="-45" r="8" fill="#c98a34"/>
+      <path d="M0-50C18-50 27-38 27-26C27-12 14-6 0-6S-27-12-27-26C-27-38-18-50 0-50Z" fill="#e9b04e"/>
+      <path d="M-2.5-50H2.5L1.5-34H-1.5ZM-27-27C-20-37-8-34-3-26C-10-20-20-19-27-27ZM27-27C20-37 8-34 3-26C10-20 20-19 27-27Z" fill="#7d4a1f"/>
+      <ellipse cx="0" cy="-14" rx="15" ry="8.5" fill="#fff3dc"/><ellipse cx="0" cy="-18" rx="3.6" ry="2.6" fill="#6d1f2b"/>
+      <path d="M-5-12C-3-8 3-8 5-12" fill="none" stroke="#6d1f2b" stroke-width="2.4" stroke-linecap="round"/>
+      <g id="ceyes"></g>
+      <g id="reach" fill="#c98a34"><ellipse cx="-19" cy="2" rx="6" ry="10" transform="rotate(28 -19 2)"/><ellipse cx="19" cy="2" rx="6" ry="10" transform="rotate(-28 19 2)"/></g>
+      <g id="carry" stroke="#c98a34" stroke-width="9" stroke-linecap="round"><path d="M-22-2L-28-50M22-2L28-50"/></g>
+    </g>
+    <g id="cover" style="display:none"><rect x="-31" y="-31" width="62" height="62" rx="6" fill="#ffe9d2"/><g id="miniart" transform="translate(-27 -27) scale(.587)"></g></g>
+    <g id="splash" opacity="0"><path d="M-40-8C-30-24-18-20-16-8C-24 0-34 0-40-8Z" fill="#f0765a"/><path d="M-6-30C2-44 14-40 14-30C10-20 0-20-6-30Z" fill="#e9b04e"/><path d="M22-6C30-20 44-18 44-6C38 2 28 2 22-6Z" fill="#f0765a"/></g>
+    <g pointer-events="none">
+      <rect x="-1500" y="-102" width="3000" height="900" fill="#6b3a3f"/><rect x="-1500" y="-102" width="3000" height="11" fill="#95564d"/>
+      <g fill="none" stroke="#4e2732" stroke-width="5" stroke-linecap="round"><path d="M-420-62H-250M-190-70H-60M-20-66H90M150-74H330M380-60H520M-330-34H-140M-90-38H30M80-32H240M290-36H460M-230-10H-40M20-8H170M230-12H400"/></g>
+      <ellipse cx="-20" cy="-47" rx="30" ry="15" fill="#4e2732"/><ellipse cx="-20" cy="-46" rx="17" ry="8" fill="#35172a"/>
+      <path d="M-190-103C-186-114-172-112-168-107C-160-116-146-112-142-103C-150-92-180-90-190-103ZM196-103C202-114 216-110 220-105C228-112 240-110 244-103C236-92 206-92 196-103Z" fill="#7d9a44"/>
+    </g>
+    <g id="notes" fill="#ffe9d2"><g><ellipse cx="0" cy="0" rx="8" ry="6" transform="rotate(-20)"/><path d="M5-2H8.5V-24C16-22 20-16 17-8C16-14 12-16 8.5-16Z"/></g><g><ellipse cx="0" cy="0" rx="8" ry="6" transform="rotate(-20)"/><path d="M5-2H8.5V-24C16-22 20-16 17-8C16-14 12-16 8.5-16Z"/></g><g><ellipse cx="0" cy="0" rx="8" ry="6" transform="rotate(-20)"/><path d="M5-2H8.5V-24C16-22 20-16 17-8C16-14 12-16 8.5-16Z"/></g></g>
+    <g id="ozs"><text class="big" font-size="18">z</text><text class="big" font-size="26">z</text><text class="big" font-size="34">z</text></g>
+  </g>
+
+  <g id="panel">
+    <g id="idle" class="fade">
+      <text id="clock" class="big" y="58" font-size="62">00:00</text>
+      <text id="date" y="90" font-size="19"></text>
+      <text id="hint1" class="soft" y="122" font-size="15">Touch anywhere to wake him.</text>
+      <text id="hint2" class="soft" y="143" font-size="15">Tap the record for music.</text>
+    </g>
+    <g id="now" class="fade" opacity="0">
+      <g id="art" clip-path="url(#artclip)"></g>
+      <text id="clock2" class="big" x="106" y="28" font-size="26">00:00</text>
+      <text class="soft" x="106" y="90" font-size="14" id="source">Sample track</text>
+      <text id="tip1" class="soft" x="106" y="51" font-size="14"></text><text id="tip2" class="soft" x="106" y="69" font-size="14"></text>
+      <text y="122" font-size="20" id="title"></text>
+      <text class="soft" y="144" font-size="16" id="artist"></text>
+      <rect y="160" width="200" height="5" rx="2.5" fill="#74304c"/><rect id="bar" y="160" width="0" height="5" rx="2.5" fill="#f0765a"/>
+    </g>
+  </g>
+  <g id="spark" opacity="0" pointer-events="none"><circle r="26" fill="none" stroke="#ffe9d2" stroke-width="3"/><circle r="6" fill="#ffe9d2"/></g>
+</svg>
+<button id="turn" type="button">Landscape</button>
+<button id="swap" type="button">Chipmunks</button>
+<button id="link" type="button">Connect Spotify</button>
+<div id="note" role="status"></div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const stage = $('stage'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ==== PASTE YOUR SPOTIFY CLIENT ID BETWEEN THE QUOTES ====
+   It is not a secret. Never put the Client Secret in this file. */
+const CLIENT_ID = '2ef432c83bba44dda343052be10ceddb';
+
+/* ---- settings to play with ---- */
+const SLEEP_AFTER = 14;   // seconds without touch before he nods off
+const LOOK_FOR    = 3.5;  // seconds he keeps looking at the spot after you let go
+const BPM = 92;
+// invented sample tracks, shown until Spotify is connected
+const TRACKS = [
+  {title: 'Moonlit Belly Drum', artist: 'The Persimmons', secs: 30, c: ['#f0765a', '#ffe9d2', '#74304c', '#2b1730'], x: 60, y: 36, r: 21},
+  {title: 'Chestnut Heist', artist: 'Small Paws Trio', secs: 30, c: ['#e9b04e', '#7a3226', '#b8573a', '#4e2732'], x: 32, y: 40, r: 25},
+  {title: 'Rain on the Log', artist: 'Moss and Fern', secs: 30, c: ['#d98a96', '#fff3dc', '#2c8a86', '#184652'], x: 46, y: 28, r: 14}];
+let track = 0, live = null, pending = null;   // live = what Spotify is playing, pending = the next one, waiting for its entrance
+const cur = () => live || TRACKS[track];
+
+$('eyes').innerHTML = [-46, 46].map(x => `<g transform="translate(${x} 6)">
+  <g class="open"><circle r="21" fill="#fff6e8"/><g class="pupil"><circle r="13.5" fill="#271a1e"/><circle cx="-4.5" cy="-5" r="4.6" fill="#fff"/><circle cx="5" cy="5" r="2.2" fill="#fff"/></g></g>
+  <path class="shut" d="M-17 1C-10 12 10 12 17 1" fill="none" stroke="#f1ddc0" stroke-width="5" stroke-linecap="round"/></g>`).join('');
+const eyes = Array.from($('eyes').children).map((g, i) => ({x: i ? 46 : -46, open: g.querySelector('.open'), pupil: g.querySelector('.pupil'), shut: g.querySelector('.shut'), px: 0, py: 0}));
+const zs = Array.from($('zs').children);
+
+const now = () => performance.now() / 1000;
+let shownAt = now();   // the turn button fades out when nobody is touching the screen
+
+let pond = false;   // true while the chipmunk scene is showing
+
+// album art goes in as an <image>, text as text: nothing from Spotify is ever treated as markup
+function picture(url, x, y, size) {
+  const i = document.createElementNS(NS, 'image');
+  for (const [k, v] of Object.entries({href: url, x, y, width: size, height: size, preserveAspectRatio: 'xMidYMid slice'})) i.setAttribute(k, v);
+  return i;
+}
+function fit(el, text, max) {          // trim long names to the panel
+  el.textContent = text; let n = text.length;
+  while (n > 1 && el.getComputedTextLength() > max) el.textContent = text.slice(0, --n).trim() + '\u2026';
+}
+function drawTrack() {
+  const n = cur(), live = !!n.id;
+  $('labelart').textContent = '';
+  if (live) {
+    for (const g of ['art', 'miniart']) { $(g).textContent = ''; if (n.img) $(g).appendChild(picture(n.img, 0, 0, 92)); }
+    if (n.img) $('labelart').appendChild(picture(n.img, -34, -34, 68));
+  } else {
+    $('art').innerHTML = $('miniart').innerHTML = `<rect width="92" height="92" fill="${n.c[0]}"/><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.c[1]}"/><path d="M0 70C22 44 40 56 54 68S80 62 92 52V92H0Z" fill="${n.c[2]}"/><path d="M0 84C30 68 60 88 92 76V92H0Z" fill="${n.c[3]}"/>`;
+  }
+  fit($('title'), n.title, 200); fit($('artist'), n.artist, 200);
+  $('source').textContent = live ? 'On Spotify' : 'Sample track'; $('label').setAttribute('fill', n.c[0]);
+}
+// returns false while Spotify has not told us the next song yet
+function nextTrack() {
+  if (linked()) { if (!pending) return false; live = pending; pending = null; song = live.start + now() - live.at; }
+  else { track = (track + 1) % TRACKS.length; song = 0; }
+  drawTrack(); show(); return true;
+}
+function drawBar() { $('bar').setAttribute('width', 200 * Math.min(1, song / cur().secs)); }
+
+/* ---- layout: beside each other in landscape, stacked in portrait ---- */
+let T = {x: 0, y: 0}, logX = 0, unit = 1, turned = false, wantWide = false;
+try { wantWide = localStorage.getItem('tanuki-wide') === '1'; } catch (e) {}
+function layout() {
+  // on an upright screen, "Landscape" turns the whole scene a quarter turn clockwise
+  const upright = innerHeight > innerWidth, box = $('wrap').style;
+  turned = upright && wantWide;
+  const w = Math.max(1, turned ? innerHeight : innerWidth), h = Math.max(1, turned ? innerWidth : innerHeight);
+  box.width = w + 'px'; box.height = h + 'px';
+  box.transform = turned ? `translate(${innerWidth}px,0) rotate(90deg)` : 'none';
+  $('turn').style.display = upright ? '' : 'none';
+  $('turn').textContent = turned ? 'Portrait' : 'Landscape';
+  const a = w / h;
+  let W, H, px, py;
+  if (a > 1.2) { H = Math.max(375, 667 / a); W = H * a; T = {x: W / 2 - 110, y: H}; px = T.x + 200; py = H / 2 - 95; }
+  else { W = Math.max(400, 550 * a); H = W / a; T = {x: W / 2, y: H}; px = W / 2 - 100; py = Math.max(12, (H - 355 - 165) / 2); }
+  unit = W / w;
+  stage.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  $('bg').setAttribute('width', W); $('bg').setAttribute('height', H);
+  $('tanuki').setAttribute('transform', `translate(${T.x} ${T.y})`);
+  logX = T.x - (a > 1.2 ? 24 : 12);
+  $('log').setAttribute('transform', `translate(${logX} ${T.y})`);
+  $('panel').setAttribute('transform', `translate(${px} ${py})`);
+  let s = ''; for (let i = 0; i < 32; i++) {
+    const x = (i * 97.3) % W, y = (i * 61.7) % (H - 90);
+    if (x > px - 12 && x < px + 215 && y > py - 5 && y < py + 175) continue;   // keep stars off the text
+    s += `<circle cx="${x}" cy="${y}" r="${1 + i % 3 * .5}"/>`;
+  }
+  $('stars').innerHTML = s;
+}
+addEventListener('resize', layout); layout();
+$('turn').addEventListener('click', () => { wantWide = !wantWide; try { localStorage.setItem('tanuki-wide', wantWide ? '1' : '0'); } catch (e) {} shownAt = now(); layout(); });
+
+/* ---- state ---- */
+let awake = false, playing = false, held = false, target = null, lastTouch = -99, boop = -99, sparkAt = -99, song = 0;
+let open = 0, hy = -160, vy = 0, tilt = 7, gx = 0, gy = 0, phones = 0, spin = 0, nextBlink = 3, wander = {x: 0, y: 0}, nextWander = 0;
+
+function show() {
+  $('moon').setAttribute('fill', playing ? cur().c[0] : awake ? '#f0765a' : '#9c4450');
+  $('idle').setAttribute('opacity', playing ? 0 : 1);
+  $('now').setAttribute('opacity', playing ? 1 : 0);
+  $('snore').style.display = awake ? 'none' : '';
+  $('smile').style.display = awake && !playing ? '' : 'none';
+  $('grin').style.display = playing ? '' : 'none';
+}
+function wake() { if (!awake) { awake = true; if (!calm.matches) vy = -330; } lastTouch = now(); $('hint1').style.display = 'none'; show(); }
+
+/* setPlaying moves the characters only; toggle and skip are what taps call */
+function setPlaying(on) {
+  playing = on;
+  if (on) { if (snack !== 'sleeper') { snack = 'sleeper'; popAt = now(); } cross = false; thiefGo(song < 1 ? 'cover' : 'creep', now()); }
+  else { sleeperUntil = now() + 2.5; thiefGo('dive', now()); }
+  if (on) $('hint2').style.display = 'none'; wake();
+}
+function duck() { if (thief !== 'duck') { if (snack === 'thief') { snack = 'sleeper'; popAt = now(); } splashAt = now(); thiefGo('duck', now()); } }
+// what a tap does: act at once on screen, and tell Spotify if connected
+function toggle() { const on = !playing; if (linked()) { if (on && !live) { command('PUT', 'play'); wake(); return; } command('PUT', on ? 'play' : 'pause'); } setPlaying(on); }
+function skip() { if (linked()) command('POST', 'next'); if (pond) duck(); else if (!linked()) nextTrack(); }
+
+function look(e) {
+  const q = turned ? {x: e.clientY * unit, y: (innerWidth - e.clientX) * unit} : {x: e.clientX * unit, y: e.clientY * unit};
+  target = {x: q.x - (pond ? logX : T.x), y: q.y - T.y};
+  $('spark').setAttribute('transform', `translate(${q.x} ${q.y})`);
+  lastTouch = sparkAt = now();
+}
+stage.addEventListener('pointerdown', e => {
+  held = true; look(e);
+  if (playing && e.target.closest('#art')) { skip(); return; }
+  if (pond) { pondTouch(e); return; }
+  wake();
+  if (e.target.closest('#deck')) toggle();
+  if (e.target.closest('#nose')) boop = now();
+});
+stage.addEventListener('pointermove', e => { if (held) look(e); });
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { held = false; });
+$('deck').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+document.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+
+function clock() {
+  const d = new Date(), t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  $('clock').textContent = $('clock2').textContent = t;
+  $('date').textContent = d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'short'});
+}
+clock(); setInterval(clock, 1000);
+
+/* ---- second scene: Mochi and Kinako ---- */
+function setScene(p) {
+  pond = p; target = null; shownAt = now();
+  $('tanuki').style.display = p ? 'none' : ''; $('log').style.display = p ? '' : 'none';
+  $('swap').textContent = p ? 'Tanuki DJ' : 'Chipmunks';
+  $('hint1').textContent = p ? 'Kinako wants that chestnut.' : 'Touch anywhere to wake him.';
+  $('hint2').textContent = p ? 'Tap Mochi for music.' : 'Tap the record for music.';
+  $('hint1').style.display = $('hint2').style.display = '';
+  $('tip1').textContent = p ? 'Mochi: pause' : 'Record: pause'; $('tip2').textContent = p ? 'Kinako: skip' : 'Cover: skip';
+  if (p && playing) thiefGo('creep', now());
+}
+$('swap').addEventListener('click', () => { setScene(!pond); try { localStorage.setItem('tanuki-scene', pond ? 'pond' : 'dj'); } catch (e) {} });
+function buttons(t) {
+  const on = t - Math.max(shownAt, lastTouch) < 8;
+  for (const b of [$('turn'), $('swap')]) { b.style.opacity = on ? 1 : 0; b.style.pointerEvents = on ? '' : 'none'; }
+}
+const makeEyes = (id, spots, r) => {
+  $(id).innerHTML = spots.map(([x, y]) => `<g transform="translate(${x} ${y})"><g class="open"><circle r="${r}" fill="#fff6e8"/><g class="pupil"><circle r="${r * .66}" fill="#271a1e"/><circle cx="${-r * .22}" cy="${-r * .25}" r="${r * .24}" fill="#fff"/></g></g><path class="shut" d="M${-r * .8} 0C${-r * .4} ${r * .55} ${r * .4} ${r * .55} ${r * .8} 0" fill="none" stroke="#33242a" stroke-width="4" stroke-linecap="round"/></g>`).join('');
+  return Array.from($(id).children).map((g, i) => ({x: spots[i][0], y: spots[i][1], r, open: g.querySelector('.open'), pupil: g.querySelector('.pupil'), shut: g.querySelector('.shut'), px: 0, py: 0}));
+};
+const oEyes = makeEyes('oeyes', [[-32, 3], [32, 3]], 14), cEyes = makeEyes('ceyes', [[-13, -27], [13, -27]], 7.5), ozs = Array.from($('ozs').children);
+// aim eyes at a point p, for a head sitting at (cx, cy)
+function aim(list, p, cx, cy, lid, ease) {
+  for (const e of list) {
+    const dx = p.x - cx - e.x, dy = p.y - cy - e.y, d = Math.hypot(dx, dy) || 1, k = Math.min(e.r * .34, d / 4);
+    e.px += (dx / d * k - e.px) * ease(16); e.py += (dy / d * k - e.py) * ease(16);
+    e.pupil.setAttribute('transform', `translate(${e.px} ${e.py})`);
+    e.open.setAttribute('transform', `scale(1 ${Math.max(.01, lid)})`);
+    e.open.style.display = lid < .14 ? 'none' : ''; e.shut.style.display = lid < .14 ? '' : 'none';
+  }
+}
+/* Kinako: lurk -> sneak -> flee -> gloat -> dive -> lurk. It only moves while Mochi sleeps. */
+let thief = 'lurk', thiefAt = now(), k = 0, sink = 0, snack = 'sleeper', popAt = -9, splashAt = -9, sleeperUntil = 0, cross = false, ohx = 0, ohy = 0, olid = 0, cx = 158, cy = -78;
+const thiefGo = (s, t) => { thief = s; thiefAt = t; if (s === 'dive') splashAt = t; };
+function pondTouch(e) {
+  const t = now(); $('hint1').style.display = 'none';
+  sleeperUntil = t + 6; cross = false;
+  if (e.target.closest('#sleeper') || e.target.closest('#snack')) { toggle(); return; }
+  if (playing) { if (e.target.closest('#thief')) skip(); return; }
+  if (e.target.closest('#thief') && thief !== 'dive') { if (snack === 'thief') { snack = 'sleeper'; popAt = t; } thiefGo('dive', t); }
+}
+function pondFrame(t, dt, m, ease) {
+  const music = playing, beat = t * BPM / 60 * Math.PI, hop = music ? Math.abs(Math.sin(beat)) * m : 0;
+  if (music) sleeperUntil = Math.max(sleeperUntil, t + 3);
+  if (held) { lastTouch = t; sleeperUntil = t + 4; }
+  const up = t < sleeperUntil, since = t - thiefAt;
+  // with music on, Kinako is the progress bar: cover -> creep -> steal -> duck -> next track
+  if (music) {
+    if (thief === 'cover' || thief === 'creep') {
+      song += dt; k += (song / cur().secs * (thief === 'creep' ? 1 : 0) - k) * ease(3);
+      if (thief === 'cover' && since > 3) thiefGo('creep', t);
+      if (song >= cur().secs) { snack = 'thief'; cross = true; thiefGo('steal', t); }
+    } else if (thief === 'steal') { k -= dt / 1.4; if (k <= 0) { k = 0; thiefGo('duck', t); splashAt = t; } }
+    else { k += (0 - k) * ease(9); if (since > .8) { if (snack === 'thief') snack = 'none'; if (nextTrack()) { if (snack !== 'sleeper') { snack = 'sleeper'; popAt = t; } cross = false; thiefGo('cover', t); } } }
+    drawBar();
+  }
+  else if (thief === 'lurk') { k += (0 - k) * ease(6); if (m && !up && since > 4) thiefGo('sneak', t); }
+  else if (thief === 'sneak') { if (!up && Math.sin(t * 3.2) > -.35) k += dt / 3.2; if (k >= 1) { k = 1; snack = 'thief'; thiefGo('flee', t); } }
+  else if (thief === 'flee') { k -= dt / 1.3; if (since > .7 && !cross) { cross = true; sleeperUntil = t + 5; } if (k <= 0) { k = 0; thiefGo('gloat', t); } }
+  else if (thief === 'gloat') { if (since > 3.2) thiefGo('dive', t); }
+  else { k += (0 - k) * ease(7); if (since > .5 && snack === 'thief') snack = 'none'; if (since > 1.8) { if (snack === 'none') { snack = 'sleeper'; popAt = t; } cross = false; thiefGo('lurk', t); } }
+  sink += ((thief === 'dive' || thief === 'duck' ? 75 : 0) - sink) * ease(thief === 'dive' || thief === 'duck' ? 9 : 4);
+
+  const breathe = music ? hop * .022 : Math.sin(t * 1.3) * .012 * m;
+  $('sleeper').setAttribute('transform', `translate(0 ${breathe * 95}) scale(1 ${1 + breathe})`);
+
+  // thief pops up from behind the log, then scurries along it
+  const climb = Math.min(1, k / .25), walk = Math.max(0, (k - .25) / .75), moving = thief === 'flee' || thief === 'steal' || (thief === 'sneak' && !up);
+  cx = 158 - climb * 8 - walk * 66; cy = -78 - climb * 50 - (thief === 'gloat' || thief === 'cover' ? 34 : 0) + sink - (thief === 'creep' || thief === 'cover' ? hop * 6 : 0) - (moving ? Math.abs(Math.sin(t * 14)) * 6 : 0);
+  $('thief').setAttribute('transform', `translate(${cx} ${cy})`);
+  $('tlegs').setAttribute('transform', moving ? `translate(${Math.sin(t * 22) * 4} 0)` : '');
+  const showing = music && thief === 'cover', armsUp = snack === 'thief' || showing;
+  $('carry').style.display = armsUp ? '' : 'none'; $('reach').style.display = armsUp ? 'none' : '';
+  $('reach').setAttribute('transform', `translate(0 ${thief === 'creep' ? -hop * 9 : 0})`);
+  $('cover').style.display = showing ? '' : 'none'; $('cover').setAttribute('transform', `translate(${cx} ${cy - 82}) rotate(${Math.sin(beat) * 5 * m})`);
+
+  // chestnut: in front of Mochi, or held over Kinako's head
+  const pop = Math.min(1, (t - popAt) / .35), size = pop < 1 ? pop * (1.6 - .6 * pop) : 1;
+  const onThief = snack === 'thief';
+  $('snack').style.display = snack === 'none' ? 'none' : '';
+  $('snack').setAttribute('transform', onThief ? `translate(${cx} ${cy - 70}) scale(.85)` : `translate(28 -${106 + 20 * size}) scale(${size})`);
+
+  // sleeper
+  const see = (held || t - lastTouch < LOOK_FOR) && target ? target : cross || thief !== 'lurk' ? {x: cx, y: cy - 20} : {x: 0, y: -150};
+  const tx = up ? Math.max(-1, Math.min(1, (see.x + 104) / 200)) : 0, ty = up ? Math.max(-1, Math.min(1, (see.y + 170) / 170)) : 0;
+  ohx += (tx - ohx) * ease(8); ohy += (ty - ohy) * ease(8);
+  let lid = !up ? 0 : cross ? .72 : music && !target ? .8 : sleeperUntil - t < 1.5 ? .4 : 1; if (up && t % 3.7 < .13) lid = 0;
+  olid += (lid - olid) * ease(up ? 22 : 5);
+  const hx = -104 + ohx * 6, hy = -160 - olid * 12;
+  $('ohead').setAttribute('transform', `translate(${hx} ${hy + hop * 5}) rotate(${up ? ohx * 7 + (music && !cross ? Math.sin(beat) * 6 * m : 0) : -8 + Math.sin(t * 1.3) * 2 * m})`);
+  $('ofeat').setAttribute('transform', `translate(${ohx * 9} ${ohy * 7})`);
+  aim(oEyes, see, hx, hy, olid, ease);
+  $('obrows').style.display = up && cross ? '' : 'none'; $('ofrown').style.display = up && cross ? '' : 'none';
+  $('osmile').style.display = up && !cross ? '' : 'none'; $('osnore').style.display = up ? 'none' : '';
+  ozs.forEach((z, i) => { const p = m ? (t * .28 + i / 3) % 1 : .3 + i * .25; z.setAttribute('transform', `translate(${-62 + p * 46} ${-248 - p * 80})`); z.setAttribute('opacity', up ? 0 : Math.sin(p * Math.PI)); });
+
+  Array.from($('notes').children).forEach((g, i) => { const p = m ? (t * .3 + i / 3) % 1 : .2 + i * .25; g.setAttribute('transform', `translate(${-64 + p * 40 + Math.sin(p * 9) * 6} ${-246 - p * 75}) scale(${.8 + i * .2})`); g.setAttribute('opacity', music && !cross ? Math.sin(p * Math.PI) : 0); });
+
+  // Kinako watches your finger, Mochi if caught mid-sneak, or the prize
+  aim(cEyes, (held || t - lastTouch < LOOK_FOR) && target ? target : up && !music ? {x: hx, y: hy} : {x: 28, y: -126}, cx, cy, t % 4.3 < .12 ? 0 : 1, ease);
+
+  const sp = Math.min(1, (t - splashAt) / .9);
+  $('splash').setAttribute('transform', `translate(158 -108) scale(${.4 + sp})`); $('splash').setAttribute('opacity', sp < 1 ? 1 - sp : 0);
+}
+
+/* ---- animation ---- */
+let prev = now();
+function frame() {
+  requestAnimationFrame(frame);
+  const t = now();
+  if (!pond && !awake && t - prev < .045) return;          // fewer frames while asleep: cooler, less battery
+  const dt = Math.min(.05, t - prev), m = calm.matches ? 0 : 1; prev = t;
+  const ease = k => 1 - Math.exp(-k * dt), quiet = t - lastTouch;
+  if (pond) { pondFrame(t, dt, m, ease); buttons(t); $('spark').setAttribute('opacity', held ? .9 : 1 - Math.min(1, (t - sparkAt) / .7)); return; }
+
+  if (held) lastTouch = t;
+  if (awake && !playing && quiet > SLEEP_AFTER) { awake = false; target = null; show(); }
+  const looking = target && (held || quiet < LOOK_FOR), drowsy = awake && !playing && quiet > SLEEP_AFTER - 5;
+  const booped = t - boop < .9;
+
+  // eyelids
+  let want = !awake ? 0 : booped ? .3 : drowsy ? .42 : playing && !looking ? .72 : 1;
+  if (awake && t > nextBlink) { if (t > nextBlink + .13) nextBlink = t + 2 + Math.random() * 4; else want = 0; }
+  open += (want - open) * ease(want === 0 && awake ? 45 : awake ? 16 : 4);
+
+  // head height is a spring, so waking gives a little startled hop
+  const beat = t * BPM / 60 * Math.PI, bob = playing ? Math.abs(Math.sin(beat)) * 11 * m : 0;
+  const rest = awake ? (drowsy ? -192 : -215) : -160 + Math.sin(t * 1.5) * 4 * m;
+  vy += ((rest - hy) * 150 - vy * 15) * dt; hy += vy * dt;
+
+  // where to look: the touched spot, otherwise idle glances
+  if (t > nextWander) { nextWander = t + 1.5 + Math.random() * 3; wander = Math.random() < .5 ? {x: 0, y: 0} : {x: (Math.random() * 2 - 1) * .6, y: (Math.random() * 2 - 1) * .35}; }
+  let hx = 0, hz = 0;
+  if (awake) {
+    if (looking) { hx = Math.max(-1, Math.min(1, target.x / 210)); hz = Math.max(-1, Math.min(1, (target.y - hy) / 170)); }
+    else if (!drowsy) { hx = wander.x * .5 * m; hz = wander.y * .5 * m; }
+  }
+  gx += (hx - gx) * ease(9); gy += (hz - gy) * ease(9);
+  const lean = !awake ? 7 : drowsy ? Math.sin(t * 1.6) * 4 * m : gx * 9 + (playing ? Math.sin(beat) * 4 * m : 0);
+  tilt += (lean - tilt) * ease(8);
+
+  $('head').setAttribute('transform', `translate(${gx * 13} ${hy + bob}) rotate(${tilt})`);
+  $('face').setAttribute('transform', `translate(${gx * 8} ${gy * 6})`);
+  $('feat').setAttribute('transform', `translate(${gx * 12} ${gy * 9})`);
+  $('earL').setAttribute('transform', `translate(${-gx * 5} ${-gy * 4})`);
+  $('earR').setAttribute('transform', `translate(${-gx * 5} ${-gy * 4})`);
+  $('leaf').setAttribute('transform', `rotate(${-tilt * 1.2 + vy * .03} 0 -84)`);
+  const brow = awake ? (looking ? -7 : 0) : 5;
+  $('browL').setAttribute('transform', `translate(0 ${brow})`); $('browR').setAttribute('transform', `translate(0 ${brow})`);
+  $('blush').setAttribute('opacity', booped ? .9 : playing ? .55 : 0);
+
+  // each eye aims separately, so he goes cross-eyed at his own nose
+  const r = tilt * Math.PI / 180;
+  eyes.forEach(e => {
+    let x = wander.x * 7 * m, y = wander.y * 7 * m;
+    if (looking) {
+      const dx0 = target.x - gx * 13, dy0 = target.y - hy - bob;
+      const dx = dx0 * Math.cos(r) + dy0 * Math.sin(r) - e.x - gx * 12, dy = -dx0 * Math.sin(r) + dy0 * Math.cos(r) - 6 - gy * 9;
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(8.5, d / 4); x = dx / d * k; y = dy / d * k;
+    }
+    e.px += (x - e.px) * ease(20); e.py += (y - e.py) * ease(20);
+    e.pupil.setAttribute('transform', `translate(${e.px} ${e.py})`);
+    e.open.setAttribute('transform', `scale(1 ${Math.max(.01, open)})`);
+    e.open.style.display = open < .14 ? 'none' : ''; e.shut.style.display = open < .14 ? '' : 'none';
+  });
+
+  // headphones, record, paws
+  phones += ((playing ? 1 : 0) - phones) * ease(9);
+  $('phones').setAttribute('transform', `translate(0 ${(1 - phones) * -90})`); $('phones').setAttribute('opacity', phones < .02 ? 0 : phones);
+  if (playing) { spin = (spin + dt * 200 * (m || .15)) % 360; song += dt; if (song >= cur().secs) nextTrack(); drawBar(); }
+  $('disc').setAttribute('transform', `rotate(${spin})`);
+  $('arm').setAttribute('transform', `rotate(${(1 - phones) * -28} 112 -48)`);
+  $('pawL').setAttribute('cy', -74 - (playing ? Math.max(0, Math.sin(beat)) * 9 * m : 0));
+  $('pawR').setAttribute('cy', -74 - (playing ? Math.max(0, -Math.sin(beat)) * 9 * m : 0));
+
+  zs.forEach((z, i) => { const p = m ? (t * .28 + i / 3) % 1 : .3 + i * .25; z.setAttribute('transform', `translate(${98 + p * 62} ${-232 - p * 100})`); z.setAttribute('opacity', awake ? 0 : Math.sin(p * Math.PI)); });
+  buttons(t);
+  const s = Math.min(1, (t - sparkAt) / .7);
+  $('spark').setAttribute('opacity', held ? .9 : 1 - s);
+}
+/* ---- Spotify: sign in with PKCE (no secret, no server), then ask every few seconds what is playing ---- */
+const KEY = 'tanuki-spotify', HOME = location.origin + location.pathname.replace(/index\.html$/, '');
+const SCOPES = 'user-read-currently-playing user-modify-playback-state';
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) {} }
+};
+let auth = CLIENT_ID ? store.get(KEY) : null, refreshing = null, pollTimer = 0, holdUntil = 0, noteTimer = 0;
+function linked() { return !!auth; }
+function note(text) { $('note').textContent = text; $('note').style.opacity = 1; clearTimeout(noteTimer); noteTimer = setTimeout(() => { $('note').style.opacity = 0; }, 6000); }
+function showLink() { $('link').style.display = CLIENT_ID && !auth ? 'block' : 'none'; }
+
+const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function signIn() {
+  if (!window.crypto || !crypto.subtle) { note('Open this page over https to connect Spotify.'); return; }
+  const verifier = b64(crypto.getRandomValues(new Uint8Array(48))), state = b64(crypto.getRandomValues(new Uint8Array(12)));
+  const challenge = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+  store.set(KEY + '-login', {verifier, state});
+  location.href = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({client_id: CLIENT_ID, response_type: 'code', redirect_uri: HOME, scope: SCOPES, state, code_challenge_method: 'S256', code_challenge: challenge});
+}
+async function askToken(fields) {
+  const res = await fetch('https://accounts.spotify.com/api/token', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({client_id: CLIENT_ID, ...fields})});
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(d.error || 'token'); e.signedOut = d.error === 'invalid_grant'; throw e; }
+  auth = {access: d.access_token, refresh: d.refresh_token || (auth && auth.refresh), until: Date.now() + (d.expires_in - 60) * 1000};
+  store.set(KEY, auth);
+}
+function signedOut() { auth = null; live = pending = null; store.set(KEY, null); showLink(); if (playing) setPlaying(false); drawTrack(); note('Spotify signed out. Tap Connect Spotify.'); }
+async function finishSignIn() {
+  const q = new URLSearchParams(location.search), saved = store.get(KEY + '-login');
+  if (!q.has('code') && !q.has('error')) return;
+  history.replaceState(null, '', HOME); store.set(KEY + '-login', null);
+  if (q.has('error')) { note('Spotify was not connected.'); return; }
+  if (!saved || saved.state !== q.get('state')) { note('That sign-in did not match. Please try again.'); return; }
+  try { await askToken({grant_type: 'authorization_code', code: q.get('code'), redirect_uri: HOME, code_verifier: saved.verifier}); note('Connected to Spotify.'); }
+  catch (e) { note('Spotify sign-in failed. Please try again.'); }
+}
+async function api(method, path, again) {
+  if (Date.now() > auth.until) {
+    refreshing = refreshing || askToken({grant_type: 'refresh_token', refresh_token: auth.refresh}).finally(() => { refreshing = null; });
+    await refreshing;
+  }
+  const res = await fetch('https://api.spotify.com/v1/me/player/' + path, {method, headers: {Authorization: 'Bearer ' + auth.access}});
+  if (res.status === 401 && !again) { auth.until = 0; return api(method, path, true); }
+  return res;
+}
+async function command(method, path) {
+  holdUntil = now() + 1.5;             // ignore stale answers while Spotify catches up
+  try {
+    const res = await api(method, path);
+    if (res.status === 404) note('Start a song in Spotify on another device first.');
+    else if (res.status === 403) note('Spotify would not allow that right now.');
+    else if (res.status === 429) note('Spotify is busy. Try again in a moment.');
+  } catch (e) { if (e.signedOut) { signedOut(); return; } note('Could not reach Spotify.'); }
+  pollIn(1.6);
+}
+function pollIn(s) { clearTimeout(pollTimer); if (auth) pollTimer = setTimeout(poll, s * 1000); }
+async function poll() {
+  if (!auth || document.hidden) return;
+  if (now() < holdUntil) { pollIn(.4); return; }
+  let wait = playing ? 3 : 6;
+  try {
+    const res = await api('GET', 'currently-playing?additional_types=track,episode');
+    if (res.status === 429) wait = Math.max(5, +res.headers.get('Retry-After') || 30);
+    else if (res.status === 403) { note('Spotify refused access. Check Premium and User Management for your app.'); wait = 60; }
+    else if (now() >= holdUntil) {
+      if (res.status === 204) heard(null); else if (res.ok) heard(await res.json());
+      if (playing && live) wait = Math.min(wait, Math.max(1, live.secs - song + .6));   // be prompt at the end of a song
+    }
+  } catch (e) { if (e.signedOut) { signedOut(); return; } wait = 10; }
+  pollIn(wait);
+}
+// what Spotify says -> what the characters do
+function heard(d) {
+  const item = d && d.item, on = !!(item && d.is_playing);
+  if (item) {
+    const id = item.uri || item.id || item.name, at = now(), start = (d.progress_ms || 0) / 1000;
+    const ending = thief === 'steal' || thief === 'duck', known = pending || live;
+    if (!known || known.id !== id || (pond && playing && ending && !pending && start < live.secs - 3)) {
+      const pics = (item.album || item).images || (item.show && item.show.images) || [], small = pics[pics.length - 1];
+      const n = pending = {id, title: item.name || 'Untitled', artist: item.artists ? item.artists.map(a => a.name).join(', ') : item.show ? item.show.name : '', secs: Math.max(1, (item.duration_ms || 1000) / 1000), img: (pics[1] || pics[0] || {}).url, c: ['#f0765a'], start, at};
+      if (small) tint(n, small.url);
+      if (!pond || !playing || !live) nextTrack(); else if (!ending) duck();
+    } else if (pending) { pending.start = start; pending.at = at; if (!pond) nextTrack(); else if (!ending) duck(); }
+    else song = start;
+  }
+  if (on !== playing) setPlaying(on);
+}
+// moon and record take their colour from the cover: its most vivid average, kept light enough to read
+function tint(n, url) {
+  const im = new Image(); im.crossOrigin = 'anonymous';
+  im.onload = () => { try {
+    const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 16, 16);
+    const p = g.getImageData(0, 0, 16, 16).data; let R = 0, G = 0, B = 0, W = 0;
+    for (let i = 0; i < p.length; i += 4) { const w = Math.pow((Math.max(p[i], p[i + 1], p[i + 2]) - Math.min(p[i], p[i + 1], p[i + 2])) / 255, 2) + .002; R += p[i] * w; G += p[i + 1] * w; B += p[i + 2] * w; W += w; }
+    R /= W * 255; G /= W * 255; B /= W * 255;
+    const hi = Math.max(R, G, B), lo = Math.min(R, G, B), d = hi - lo, l = (hi + lo) / 2;
+    const h = !d ? 0 : hi === R ? ((G - B) / d + 6) % 6 : hi === G ? (B - R) / d + 2 : (R - G) / d + 4, s = !d ? 0 : d / (1 - Math.abs(2 * l - 1));
+    n.c = [`hsl(${Math.round(h * 60)},${Math.round(Math.min(.75, s) * 100)}%,${Math.round(Math.max(.52, Math.min(.72, l)) * 100)}%)`];
+    if (live === n) { $('label').setAttribute('fill', n.c[0]); show(); }
+  } catch (e) {} };
+  im.src = url;
+}
+$('link').addEventListener('click', signIn);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pollIn(0); });
+finishSignIn().then(() => { showLink(); pollIn(0); });
+
+drawTrack(); setScene(false); show();
+try { if (localStorage.getItem('tanuki-scene') === 'pond') setScene(true); } catch (e) {}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
