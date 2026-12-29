@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tanuki DJ</title>
-<meta name="claude:search" content="Shows what is playing on Spotify once connected. An interactive full-screen desk display for an old phone. A sleepy cartoon tanuki DJ dozes behind a turntable, wakes when touched and looks at the spot you touch. Tapping the record puts his headphones on and shows a sample now-playing card. Plum night scene with a big coral moon and a clock. He yawns in the morning, drinks tea in the afternoon, wears a nightcap at night, likes his head stroked and gets grumpy when poked. A second scene has two original chipmunks: big sleepy Mochi guards a chestnut and tiny Kinako tries to steal it; with music on she creeps along the log as the song's progress bar and pops up with each new cover. A button turns the scene to landscape on an upright phone. Also: virtual pet, eye display, ambient screen.">
+<meta name="claude:search" content="Shows what is playing on Spotify once connected. An interactive full-screen desk display for an old phone. A sleepy cartoon tanuki DJ dozes behind a turntable, wakes when touched and looks at the spot you touch. Tapping the record puts his headphones on and shows a sample now-playing card. Plum night scene with a big coral moon and a clock. Snow, sakura petals, fireflies or maple leaves drift by with the seasons; snow settles on the ledge and can be flicked off. He yawns in the morning, drinks tea in the afternoon, wears a nightcap at night, likes his head stroked and gets grumpy when poked. A second scene has two original chipmunks: big sleepy Mochi guards a chestnut and tiny Kinako tries to steal it; with music on she creeps along the log as the song's progress bar and pops up with each new cover. A button turns the scene to landscape on an upright phone. Also: virtual pet, eye display, ambient screen.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tanuki DJ">
@@ -48,6 +48,7 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
 
   <g id="tanuki">
     <circle id="moon" cx="0" cy="-205" r="150" fill="#9c4450"/>
+    <g id="airBack" pointer-events="none"></g>
     <!-- body -->
     <g id="body">
       <path d="M-118 0C-122-88-84-150 0-150S122-88 118 0Z" fill="#7d5c4d"/>
@@ -59,6 +60,7 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
     <rect x="-1500" y="-84" width="3000" height="700" fill="#1b0e20"/>
     <rect x="-1500" y="-84" width="3000" height="7" fill="#74304c"/>
 
+    <g id="snow" pointer-events="none"><path id="snowTop" fill="#fbf8ff"/><path id="snowLow" fill="#d6cbe6"/></g>
     <g id="head">
       <g id="leaf"><path d="M0-84C-30-92-34-116-26-134C-8-132 8-116 0-84Z" fill="#86b04a"/><path d="M0-84C-4-100-12-116-24-131" fill="none" stroke="#5a7d2e" stroke-width="2.5"/></g>
       <g id="earL"><circle cx="-80" cy="-68" r="31" fill="#3b2a2e"/><circle cx="-77" cy="-63" r="17" fill="#c98f7c"/></g>
@@ -120,7 +122,7 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
   <!-- second scene: Mochi (big, slate, sleepy) and Kinako (tiny, golden, a thief) -->
   <g id="log" style="display:none">
     <circle cx="40" cy="-262" r="72" fill="#ffe9d2"/><circle cx="66" cy="-284" r="13" fill="#efcdb8"/><circle cx="20" cy="-296" r="8" fill="#efcdb8"/>
-    <path d="M-1500 0V-130C-900-200-500-120-190-168C-60-190 60-120 200-160C420-220 800-130 1500-170V0Z" fill="#3a1a35"/>
+    <path id="hills" d="M-1500 0V-130C-900-200-500-120-190-168C-60-190 60-120 200-160C420-220 800-130 1500-170V0Z" fill="#3a1a35"/>
     <g id="sleeper">
       <path d="M96-96C190-90 214-150 186-196C166-228 122-226 112-196C104-172 128-164 134-178C142-160 118-140 80-138Z" fill="#8d8a9c"/>
       <path d="M118-108C170-112 188-152 168-186C160-200 142-204 132-196" fill="none" stroke="#3c3848" stroke-width="9" stroke-linecap="round"/>
@@ -175,6 +177,8 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
     <g id="ozs"><text class="big" font-size="18">z</text><text class="big" font-size="26">z</text><text class="big" font-size="34">z</text></g>
   </g>
 
+  <g id="airFront" pointer-events="none"></g>
+  <g id="chips" fill="#fff" pointer-events="none"></g>
   <g id="panel">
     <g id="idle" class="fade">
       <text id="clock" class="big" y="58" font-size="62">00:00</text>
@@ -199,7 +203,7 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
 <button id="swap" type="button">Chipmunks</button>
 <button id="link" type="button">Connect Spotify</button>
 <div id="note" role="status"></div>
-<button id="demo" type="button">Show me: night</button>
+<button id="demo" type="button">Show me: winter</button>
 </div>
 
 <script>
@@ -217,6 +221,11 @@ const LOOK_FOR    = 3.5;  // seconds he keeps looking at the spot after you let 
 const NIGHT_FROM = 23, NIGHT_TO = 7;   // hours: he wears a nightcap and the screen dims
 const NIGHT_DIM = .55;                 // 0 = no dimming, 1 = black
 const SURPRISE_EVERY = [25, 60];       // seconds between little surprises, picked at random in this range
+// months: Japan's seasons. Set one to 'none' for clear skies
+const SEASONS = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'];
+const HOW_MANY = {winter: 40, spring: 24, summer: 14, autumn: 18};   // fewer = easier on an old phone
+const SNOW_MAX = 24;        // deepest the settled snow can get (he is about 340 tall)
+const SNOW_MINUTES = 10;    // time to pile up from nothing to the deepest
 const DEMO = !CLIENT_ID;                     // shows the "Show me" button
 const LUNAR_NEW_YEAR = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03', '2031-01-23'];   // lantern: a week before to two weeks after
 const BPM = 92;
@@ -300,9 +309,23 @@ function swapFrame(dt) {
   return recordAt(swap.p);
 }
 
+// settled snow lives up here because the layout draws it
+const COLS = 72, snow = new Array(COLS + 1).fill(0), chips = [];
+let snowDrawn = 0, sweeping = false;
+const ledge = () => view.H - (pond ? 102 : 84);
+
 /* ---- layout: beside each other in landscape, stacked in portrait ---- */
-let edgeL = 0, edgeR = 0, T = {x: 0, y: 0}, logX = 0, unit = 1, turned = false, wantWide = false;
+let view = {W: 667, H: 375, px: 0, py: 0}, edgeL = 0, edgeR = 0, T = {x: 0, y: 0}, logX = 0, unit = 1, turned = false, wantWide = false;
 try { wantWide = localStorage.getItem('tanuki-wide') === '1'; } catch (e) {}
+// the far pieces drift between the moon and the characters, in whichever scene is showing
+function placeAir() {
+  const g = $('airBack'), home = $(pond ? 'log' : 'tanuki'), before = pond ? $('hills') : $('body');
+  if (g.parentNode !== home) home.insertBefore(g, before);
+  const p = $('snow'), front = pond ? $('snack') : $('head');      // behind the chestnut and Kinako, so they are never buried
+  if (p.parentNode !== home) home.insertBefore(p, front);
+  for (const n of [g, p]) n.setAttribute('transform', `translate(${-(pond ? logX : T.x)} ${-T.y})`);
+  drawSnow();
+}
 function layout() {
   // on an upright screen, "Landscape" turns the whole scene a quarter turn clockwise
   const upright = innerHeight > innerWidth, box = $('wrap').style;
@@ -321,8 +344,10 @@ function layout() {
   $('bg').setAttribute('width', W); $('bg').setAttribute('height', H);
   $('tanuki').setAttribute('transform', `translate(${T.x} ${T.y})`);
   logX = T.x - (a > 1.2 ? 24 : 12);
+  placeAir();
   $('log').setAttribute('transform', `translate(${logX} ${T.y})`);
   $('demo').style.top = a > 1.2 ? 'auto' : ''; $('demo').style.bottom = a > 1.2 ? '12px' : '';
+  view = {W, H, px, py};
   edgeL = -T.x - 60; edgeR = W - T.x + 60;
   $('panel').setAttribute('transform', `translate(${px} ${py})`);
   let s = ''; for (let i = 0; i < 32; i++) {
@@ -370,6 +395,8 @@ function look(e) {
 stage.addEventListener('pointerdown', e => {
   held = true; look(e);
   if (playing && e.target.closest('#art')) { skip(); return; }
+  sweeping = !e.target.closest('#thief') && !e.target.closest('#snack') && flick(target.x + (pond ? logX : T.x), target.y + T.y, 0);
+  if (sweeping) { if (pond) sleeperUntil = Math.max(sleeperUntil, now() + 5); else wake(); return; }
   if (pond) { pondTouch(e); return; }
   wake(); petted = 0;
   if (e.target.closest('#deck')) { scratch = {x: target.x, y: target.y, moved: 0}; return; }   // a tap or a scratch: decided on release
@@ -381,7 +408,9 @@ stage.addEventListener('pointerdown', e => {
 });
 stage.addEventListener('pointermove', e => {
   if (!held) return;
-  const was = target; look(e); if (pond || !was) return;
+  const was = target; look(e);
+  if (sweeping) { flick(target.x + (pond ? logX : T.x), target.y + T.y, was ? target.x - was.x : 0); return; }
+  if (pond || !was) return;
   const dx = target.x - was.x, d = Math.hypot(dx, target.y - was.y);
   if (scratch) { scratch.moved += d; if (scratch.moved > 10) spin += dx * 1.6; return; }
   if (Math.abs(target.x) < 120 && Math.abs(target.y - hy) < 100) { petted += d; if (petted > 110) { petUntil = now() + 1.2; grumpyUntil = 0; pokes = []; } }
@@ -390,6 +419,95 @@ addEventListener('pointerup', () => { held = false; if (scratch && scratch.moved
 addEventListener('pointercancel', () => { held = false; scratch = null; });
 $('deck').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 document.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+
+/* ---- weather: snow, sakura petals, fireflies, momiji leaves ----
+   Every piece is a plain function of time, so nothing has to be stored or tidied up. */
+let season = '', air = [];
+const momiji = (() => {          // seven pointed lobes round a small centre, plus a stem
+  const lobes = [[-176, 11], [-134, 15], [-90, 18], [-46, 15], [-4, 11], [40, 8], [140, 8]].sort((a, b) => a[0] - b[0]);
+  const at = (deg, len) => `${(Math.cos(deg * Math.PI / 180) * len).toFixed(1)} ${(Math.sin(deg * Math.PI / 180) * len).toFixed(1)}`;
+  // each lobe swells a little before its tip, which is what makes it read as a maple leaf
+  return 'M' + lobes.map(([deg, len], i) => { const next = lobes[(i + 1) % 7][0] + (i === 6 ? 360 : 0); return `${at(deg - 17, len * .62)}L${at(deg, len)}L${at(deg + 17, len * .62)}L${at((deg + next) / 2, 5.2)}`; }).join('L') + 'Z';
+})();
+const SHAPES = {
+  winter: () => '<circle r="3.2" fill="#fff"/>',
+  spring: i => `<path d="M0 8C-9 3-8-7-2.5-9L0-6L2.5-9C8-7 9 3 0 8Z" fill="${['#f9bfd0', '#fcdde5', '#f3a3ba'][i % 3]}"/>`,
+  // facing right, tail hanging low; only the lamp at the tail pulses, the insect stays visible
+  summer: () => `<g class="lamp"><circle cx="-7" cy="3" r="19" fill="#d9f27a" opacity=".2"/><circle cx="-7" cy="3" r="11" fill="#d9f27a" opacity=".45"/></g>
+    <path d="M-1-2C-13-17-20-11-12-4ZM1-3C-5-20-14-19-7-6Z" fill="#dfe9f2" opacity=".5"/>
+    <path d="M6-3C2-7-7-3-12 4C-10 9-3 6 6 2Z" fill="#7a5a5e"/><path d="M-5-2C-9 0-11 2-13 5C-11 10-6 7-2 5Z" fill="#8c9a4a"/>
+    <path class="lamp" d="M-5-2C-9 0-11 2-13 5C-11 10-6 7-2 5Z" fill="#f4ff9e"/>
+    <circle cx="5" cy="-1" r="3.6" fill="#e0705f"/><circle cx="9" cy="-1" r="2.6" fill="#4a3438"/><path d="M10-3L14-8M11-2L16-5" stroke="#7a5a5e" stroke-width="1.2" stroke-linecap="round"/>`,
+  autumn: i => { const c = ['#d8433a', '#ee8a3c', '#e9b04e'][i % 3]; return `<path d="${momiji}" fill="${c}"/><path d="M0 3L1.5 17" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`; }
+};
+function setSeason(name) {
+  if (name === season) return; season = name; air = [];
+  $('airBack').textContent = $('airFront').textContent = '';
+  for (let i = 0; i < (HOW_MANY[name] || 0); i++) {
+    const g = document.createElementNS(NS, 'g'), rnd = k => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5; return v - Math.floor(v); };
+    const front = i % 4 === 0; g.innerHTML = SHAPES[name](i); $(front ? 'airFront' : 'airBack').appendChild(g);
+    air.push({g, lamps: Array.from(g.querySelectorAll('.lamp')), lastX: 0, face: 1, a: rnd(1), b: rnd(2), c: rnd(3), d: rnd(4), size: (front ? 1.15 : .6) + rnd(5) * .5});
+  }
+}
+function weather(t) {
+  const {W, H, px, py} = view, wrap = (v, n) => ((v % n) + n) % n;
+  for (const f of air) {
+    let x, y, turn = 0, flip = 1, glow = .9;
+    if (season === 'summer') {
+      x = (f.a + Math.sin(t * (.1 + f.c * .1) + f.b * 9) * .13 + Math.sin(t * .37 + f.d * 9) * .03) * W;
+      y = (.12 + f.b * .62 + Math.sin(t * (.13 + f.d * .1) + f.a * 9) * .1) * H;
+      const lit = Math.pow(Math.max(0, Math.sin(t * (.7 + f.c * .5) + f.d * 20)), .7).toFixed(2);
+      for (const l of f.lamps) l.setAttribute('opacity', lit);
+      if (Math.abs(x - f.lastX) > 1.5) { f.face = x > f.lastX ? 1 : -1; f.lastX = x; }
+      flip = f.face; turn = f.face * (-22 + Math.sin(t * 1.3 + f.a * 9) * 8);
+    } else {
+      const [fall, sway, pace, wind, spinBy] = {winter: [22, 9, .8, 4, 0], spring: [26, 26, .9, 16, 50], autumn: [30, 34, .8, 8, 40]}[season];
+      y = wrap(f.b * (H + 40) + t * fall * (.6 + f.c * .8), H + 40) - 20;
+      x = wrap(f.a * (W + 60) + t * wind * (.5 + f.d) + Math.sin(t * pace + f.d * 20) * sway, W + 60) - 30;
+      if (spinBy) { turn = f.d * 360 + Math.sin(t * pace + f.d * 20 + 1.2) * spinBy + t * 14 * (f.c - .5); flip = Math.abs(Math.cos(t * (.7 + f.c) + f.a * 9)); flip = season === 'autumn' ? .65 + flip * .35 : .4 + flip * .6; }
+    }
+    if (x > px - 14 && x < px + 214 && y > py - 14 && y < py + 180) glow *= .3;      // stay faint behind the clock and song title
+    f.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) scale(${(f.size * flip).toFixed(2)} ${f.size.toFixed(2)})`);
+    f.g.setAttribute('opacity', glow.toFixed(2));
+  }
+}
+
+/* ---- settled snow: a row of column heights along the desk or log, shared by both scenes ---- */
+const deepest = i => SNOW_MAX * (.8 + .2 * Math.sin(i * .55) * Math.sin(i * .21 + 2));     // gently uneven top, never above SNOW_MAX
+function drawSnow() {
+  const w = view.W / COLS, base = ledge();
+  for (const [id, cut] of [['snowTop', 0], ['snowLow', 7]]) {
+    let d = `M0 ${base}L0 ${(base - Math.max(0, snow[0] - cut)).toFixed(1)}`;
+    for (let i = 0; i < COLS; i++) { const a = Math.max(0, snow[i] - cut), b = Math.max(0, snow[i + 1] - cut); d += `Q${(i * w).toFixed(1)} ${(base - a).toFixed(1)} ${((i + .5) * w).toFixed(1)} ${(base - (a + b) / 2).toFixed(1)}`; }
+    $(id).setAttribute('d', d + `L${view.W} ${(base - Math.max(0, snow[COLS] - cut)).toFixed(1)}L${view.W} ${base}Z`);
+  }
+}
+function settle(t, dt) {
+  const grow = season === 'winter' ? SNOW_MAX / (demo === 'winter' ? 25 : SNOW_MINUTES * 60) : -SNOW_MAX / 4;   // melts when winter ends
+  let any = false;
+  for (let i = 0; i <= COLS; i++) {
+    if (snow[i] > 0 || grow > 0) any = true;
+    snow[i] = Math.max(0, Math.min(deepest(i), snow[i] + grow * dt * (1 + .6 * Math.sin(i * 1.7 + t * .3))));
+  }
+  for (let i = 1; i < COLS; i++) snow[i] += ((snow[i - 1] + snow[i + 1]) / 2 - snow[i]) * Math.min(1, dt * .25);    // edges slump slowly
+  if (any && t - snowDrawn > .3) { snowDrawn = t; drawSnow(); }
+  for (let i = chips.length - 1; i >= 0; i--) {
+    const c = chips[i]; c.vy += 620 * dt; c.x += c.vx * dt; c.y += c.vy * dt;
+    if (c.y > view.H + 10) { c.el.remove(); chips.splice(i, 1); } else c.el.setAttribute('transform', `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`);
+  }
+}
+// clears the snow under a finger at stage point (x, y) and throws it into the air; false if there was none there
+function flick(x, y, push) {
+  const w = view.W / COLS, at = Math.max(0, Math.min(COLS, Math.round(x / w))), depth = snow[at];
+  if (depth < 3 || y < ledge() - depth - 14 || y > ledge() + 8) return false;
+  let gone = 0;
+  for (let i = 0; i <= COLS; i++) { const d = Math.abs(i * w - x) / 42; if (d < 1) { const take = snow[i] * Math.min(1, (1 - d) * 2); snow[i] -= take; gone += take; } }
+  for (let n = Math.min(14, Math.ceil(gone / 7)); n > 0 && chips.length < 40; n--) {
+    const el = document.createElementNS(NS, 'circle'), off = Math.random() * 2 - 1; el.setAttribute('r', (2 + Math.random() * 3.5).toFixed(1)); $('chips').appendChild(el);
+    chips.push({el, x: x + off * 34, y: ledge() - 8, vx: off * 130 + push * 9 + (Math.random() - .5) * 60, vy: -130 - Math.random() * 190});
+  }
+  drawSnow(); return true;
+}
 
 /* ---- moods and little surprises ---- */
 let petted = 0, petUntil = 0, pokes = [], grumpyUntil = 0, awaySide = 1, scratch = null;
@@ -402,6 +520,7 @@ function mood() {        // what the clock and calendar say, unless the demo but
   const newYear = LUNAR_NEW_YEAR.some(x => { const [y, m, n] = x.split('-').map(Number), gap = Math.round((today - new Date(y, m - 1, n)) / 864e5); return gap >= -7 && gap <= 14; });
   const night = NIGHT_FROM > NIGHT_TO ? h >= NIGHT_FROM || h < NIGHT_TO : h >= NIGHT_FROM && h < NIGHT_TO;
   env = {night: is('night', night), morning: is('morning yawn', !night && h < 11), tea: is('tea', h >= 14 && h < 18), scarf: is('scarf', d.getMonth() === 11), lantern: is('lantern', newYear)};
+  setSeason(['winter', 'spring', 'summer', 'autumn'].includes(demo) ? demo : SEASONS[d.getMonth()]);
   for (const id of ['scarf', 'lantern']) $(id).style.display = env[id] ? '' : 'none';
   $('cap').style.display = env.night ? '' : 'none';
 }
@@ -443,10 +562,11 @@ function actFrame(t, busy, m) {
   }
   return out;
 }
-const SHOWS = ['night', 'morning yawn', 'tea', 'leaf', 'moth', 'Kinako', 'scarf', 'lantern'];
+const SHOWS = ['winter', 'spring', 'summer', 'autumn', 'night', 'morning yawn', 'tea', 'leaf', 'moth', 'Kinako', 'scarf', 'lantern'];
 $('demo').addEventListener('click', () => {
   const i = demo ? SHOWS.indexOf(demo) + 1 : 0; demo = SHOWS[i] || null; act = null;
   $('demo').textContent = i + 1 < SHOWS.length ? 'Show me: ' + SHOWS[i + 1] : demo ? 'Back to normal' : 'Show me: ' + SHOWS[0];
+  if (pond && i >= 4 && demo) setScene(false);      // the moods belong to the tanuki
   mood(); props(); wake(); target = null; grumpyUntil = 0;
   const a = {'morning yawn': 'yawn', tea: 'sip', leaf: 'leaf', moth: 'moth', Kinako: 'run'}[demo]; if (a) startAct(a);
 });
@@ -464,7 +584,8 @@ function setScene(p) {
   swap = null; drawLabel();
   pond = p; target = null; shownAt = now();
   act = null; props(); $('carry').style.display = 'none'; $('reach').style.display = '';   // Kinako also visits the tanuki's desk
-  $('demo').style.display = DEMO && !p ? '' : 'none';
+  $('demo').style.display = DEMO ? '' : 'none';
+  placeAir();
   $('tanuki').style.display = p ? 'none' : ''; $('log').style.display = p ? '' : 'none';
   $('swap').textContent = p ? 'Tanuki DJ' : 'Chipmunks';
   $('hint1').textContent = p ? 'Kinako wants that chestnut.' : 'Touch anywhere to wake him.';
@@ -576,6 +697,7 @@ function frame() {
   if (!pond && !awake && !act && t - prev < .045) return;          // fewer frames while asleep: cooler, less battery
   const dt = Math.min(.05, t - prev), m = calm.matches ? 0 : 1; prev = t;
   const ease = k => 1 - Math.exp(-k * dt), quiet = t - lastTouch;
+  weather(m ? t : 40); settle(t, dt);
   if (pond) { pondFrame(t, dt, m, ease); buttons(t); $('spark').setAttribute('opacity', held ? .9 : 1 - Math.min(1, (t - sparkAt) / .7)); return; }
 
   if (held) lastTouch = t;
