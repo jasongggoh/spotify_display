@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tanuki DJ</title>
-<meta name="claude:search" content="Shows what is playing on Spotify once connected. An interactive full-screen desk display for an old phone. A sleepy cartoon tanuki DJ dozes behind a turntable, wakes when touched and looks at the spot you touch. Tapping the record puts his headphones on and shows a sample now-playing card. Plum night scene with a big coral moon and a clock. A second scene has two original chipmunks: big sleepy Mochi guards a chestnut and tiny Kinako tries to steal it; with music on she creeps along the log as the song's progress bar and pops up with each new cover. A button turns the scene to landscape on an upright phone. Also: virtual pet, eye display, ambient screen.">
+<meta name="claude:search" content="Shows what is playing on Spotify once connected. An interactive full-screen desk display for an old phone. A sleepy cartoon tanuki DJ dozes behind a turntable, wakes when touched and looks at the spot you touch. Tapping the record puts his headphones on and shows a sample now-playing card. Plum night scene with a big coral moon and a clock. He yawns in the morning, drinks tea in the afternoon, wears a nightcap at night, likes his head stroked and gets grumpy when poked. A second scene has two original chipmunks: big sleepy Mochi guards a chestnut and tiny Kinako tries to steal it; with music on she creeps along the log as the song's progress bar and pops up with each new cover. A button turns the scene to landscape on an upright phone. Also: virtual pet, eye display, ambient screen.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tanuki DJ">
@@ -22,6 +22,9 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
 #turn,#swap{position:absolute;top:10px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#74304c;color:#ffe9d2;font:700 16px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;cursor:pointer;touch-action:manipulation;transition:opacity .8s}
 #turn{left:10px}#swap{right:10px}
 #turn:focus-visible,#swap:focus-visible{outline:3px solid #ffe9d2;outline-offset:2px}
+#dim{position:absolute;top:0;right:0;bottom:0;left:0;background:#0a0410;opacity:0;pointer-events:none;transition:opacity 1.5s}
+#demo{position:absolute;top:62px;right:10px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#ffe9d2;color:#2b1730;font:700 15px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;cursor:pointer;touch-action:manipulation;transition:opacity .8s}
+#demo:focus-visible{outline:3px solid #f0765a;outline-offset:2px}
 #link{position:absolute;bottom:12px;right:10px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#ffe9d2;color:#2b1730;font:700 16px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;cursor:pointer;touch-action:manipulation;display:none}
 #link:focus-visible{outline:3px solid #f0765a;outline-offset:2px}
 #note{position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:-webkit-fit-content;width:fit-content;max-width:86%;padding:9px 16px;border-radius:18px;background:#ffe9d2;color:#2b1730;font:700 15px/1.35 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -50,6 +53,8 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
       <path d="M-118 0C-122-88-84-150 0-150S122-88 118 0Z" fill="#7d5c4d"/>
       <path d="M-62 0C-64-70-40-112 0-112S64-70 62 0Z" fill="#f1ddc0"/>
     </g>
+    <g id="scarf" style="display:none"><path d="M46-116C58-96 60-60 54-30L88-34C92-70 88-100 76-122Z" fill="#cf9433"/><path d="M-88-138C-60-108 60-108 88-138L94-112C62-80-62-80-94-112Z" fill="#e9b04e"/><path d="M-52-119L-58-93M0-112V-86M52-119L58-93" stroke="#a8433f" stroke-width="9"/></g>
+    <g id="lantern" style="display:none"><path d="M0-900V-34" stroke="#e9b04e" stroke-width="3"/><path d="M-25-8C-25-32 25-32 25-8V8C25 32-25 32-25 8Z" fill="#d8343a"/><path d="M-9-25C-14-10-14 10-9 25M9-25C14-10 14 10 9 25" fill="none" stroke="#a51f2c" stroke-width="2.5"/><path d="M-14-33H14V-25H-14ZM-14 25H14V33H-14Z" fill="#e9b04e"/><path d="M0 33V58M-6 36V54M6 36V54" stroke="#e9b04e" stroke-width="3" stroke-linecap="round"/></g>
     <!-- desk -->
     <rect x="-1500" y="-84" width="3000" height="700" fill="#1b0e20"/>
     <rect x="-1500" y="-84" width="3000" height="7" fill="#74304c"/>
@@ -75,10 +80,13 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
         <g id="eyes"></g>
         <path d="M0 36V50" stroke="#3b2a2e" stroke-width="3.5"/>
         <path id="smile" d="M-19 47C-16 58-3 58 0 50C3 58 16 58 19 47" fill="none" stroke="#3b2a2e" stroke-width="3.5" stroke-linecap="round"/>
+        <path id="frown" d="M-15 60C-8 50 8 50 15 60" fill="none" stroke="#3b2a2e" stroke-width="4" stroke-linecap="round"/>
+        <g id="yawn"><ellipse cx="0" cy="0" rx="17" ry="19" fill="#8c2f3d" stroke="#3b2a2e" stroke-width="3.5"/><ellipse cx="0" cy="9" rx="10" ry="7" fill="#e79a8c"/></g>
         <path id="grin" d="M-15 53H15C14 73-14 73-15 53Z" fill="#8c2f3d" stroke="#3b2a2e" stroke-width="3.5" stroke-linejoin="round"/>
         <ellipse id="snore" cx="0" cy="58" rx="6" ry="7" fill="#8c2f3d"/>
         <g id="nose"><ellipse cx="0" cy="27" rx="15" ry="10.5" fill="#271a1e"/><ellipse cx="-4" cy="23" rx="5" ry="2.6" fill="#a08a8c"/></g>
       </g>
+      <g id="cap" style="display:none"><path d="M-78-58C-66-118-20-150 40-138C92-128 138-92 134-44C112-66 92-78 78-58C40-92-40-92-78-58Z" fill="#3f6fa8"/><path d="M-30-128C-14-112-8-98-8-84M38-138C48-122 52-104 48-80" fill="none" stroke="#8fb4dc" stroke-width="7"/><path d="M-80-56C-44-92 44-92 80-56" fill="none" stroke="#fff3dc" stroke-width="17" stroke-linecap="round"/><circle cx="134" cy="-40" r="15" fill="#fff3dc"/></g>
       <g id="phones">
         <path d="M-117-6C-124-138 124-138 117-6" fill="none" stroke="#ffe9d2" stroke-width="11"/>
         <rect x="-137" y="-36" width="33" height="64" rx="15" fill="#3fa79f"/><rect x="104" y="-36" width="33" height="64" rx="15" fill="#3fa79f"/>
@@ -90,9 +98,10 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
     <!-- turntable: tap to play or pause -->
     <g id="deck" role="button" tabindex="0" aria-label="Play or pause music">
       <path d="M-128-62H128L142-6H-142Z" fill="#74304c"/><path d="M-142-6H142V14H-142Z" fill="#521f38"/>
-      <g transform="translate(-14 -35) scale(1 .27)">
-        <circle id="plate" r="96" fill="#120915"/>
+      <g transform="translate(-14 -35) scale(1 .27)"><circle id="plate" r="98" fill="#3a1a35"/><circle r="70" fill="#4e2450"/><circle r="6" fill="#dcb3b4"/></g>
+      <g id="lp" transform="translate(-14 -35) scale(1 .27)">
         <g id="disc">
+          <circle r="95" fill="#120915"/>
           <circle r="78" fill="none" stroke="#3a2340" stroke-width="3"/><circle r="60" fill="none" stroke="#3a2340" stroke-width="3"/>
           <path d="M0 0L90-26A94 94 0 0 1 90 26ZM0 0L-90-26A94 94 0 0 0-90 26Z" fill="#46304c"/>
           <circle id="label" r="34" fill="#f0765a"/><g id="labelart" clip-path="url(#labelclip)"></g><path d="M0 0L34 0A34 34 0 0 1 0 34Z" fill="#ffe9d2"/><circle r="5" fill="#120915"/>
@@ -100,7 +109,12 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
       </g>
       <g id="arm"><path d="M112-48L66-30" stroke="#ffe9d2" stroke-width="5" stroke-linecap="round"/><circle cx="112" cy="-48" r="8" fill="#ffe9d2"/></g>
     </g>
+    <g id="cup" style="display:none"><path id="steam" d="M-6-30C-12-38 0-42-6-52M6-30C0-38 12-42 6-52" fill="none" stroke="#ffe9d2" stroke-width="3" stroke-linecap="round"/><path d="M-16-22H16L13 14C12 19-12 19-13 14Z" fill="#7fa3a0"/><path d="M-15-8H15L14 0H-14Z" fill="#fff3dc"/><ellipse cx="0" cy="-22" rx="16" ry="5" fill="#a9c06a" stroke="#5c807d" stroke-width="2.5"/></g>
+    <g id="loose" style="display:none"><path d="M0 0C-30-8-34-32-26-50C-8-48 8-32 0 0Z" fill="#86b04a"/><path d="M0 0C-4-16-12-32-24-47" fill="none" stroke="#5a7d2e" stroke-width="2.5"/></g>
     <g id="paws" fill="#3b2a2e"><ellipse id="pawL" cx="-146" cy="-74" rx="25" ry="17"/><ellipse id="pawR" cx="146" cy="-74" rx="25" ry="17"/></g>
+    <g id="moth" style="display:none"><g id="wings" fill="#cdeee4" stroke="#3f7f78" stroke-width="1.5"><path d="M0 0C-10-22-32-22-30-6C-30 6-12 10 0 2Z"/><path d="M0 0C10-22 32-22 30-6C30 6 12 10 0 2Z"/><circle cx="-19" cy="-7" r="4" fill="#d98a96"/><circle cx="19" cy="-7" r="4" fill="#d98a96"/></g><ellipse cx="0" cy="0" rx="4" ry="9" fill="#a58a7c"/><path d="M-1-8L-7-18M1-8L7-18" stroke="#a58a7c" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="hearts" fill="#f08a96"><path d="M0 6C-16-6-10-18 0-10C10-18 16-6 0 6Z"/><path d="M0 6C-16-6-10-18 0-10C10-18 16-6 0 6Z"/><path d="M0 6C-16-6-10-18 0-10C10-18 16-6 0 6Z"/></g>
+    <g id="runner" style="display:none"><use href="#kinako"/></g>
   </g>
 
   <!-- second scene: Mochi (big, slate, sleepy) and Kinako (tiny, golden, a thief) -->
@@ -135,6 +149,7 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
     <g fill="#6d6a7c"><ellipse cx="-6" cy="-108" rx="19" ry="11"/><ellipse cx="62" cy="-108" rx="19" ry="11"/></g>
     <g id="thief">
       <circle r="46" cy="-18" fill="transparent"/>
+      <g id="kinako">
       <path d="M14 16C46 20 54-10 40-34C34-46 20-42 22-30C26-14 24-2 8 4Z" fill="#c98a34"/><path d="M26 10C40 4 42-14 34-30" fill="none" stroke="#7d4a1f" stroke-width="4" stroke-linecap="round"/>
       <ellipse cx="0" cy="6" rx="20" ry="21" fill="#e9b04e"/><ellipse cx="0" cy="10" rx="12" ry="15" fill="#fff3dc"/>
       <g id="tlegs" fill="#c98a34"><ellipse cx="-11" cy="25" rx="9" ry="5"/><ellipse cx="11" cy="25" rx="9" ry="5"/></g>
@@ -146,6 +161,7 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
       <g id="ceyes"></g>
       <g id="reach" fill="#c98a34"><ellipse cx="-19" cy="2" rx="6" ry="10" transform="rotate(28 -19 2)"/><ellipse cx="19" cy="2" rx="6" ry="10" transform="rotate(-28 19 2)"/></g>
       <g id="carry" stroke="#c98a34" stroke-width="9" stroke-linecap="round"><path d="M-22-2L-28-50M22-2L28-50"/></g>
+      </g>
     </g>
     <g id="cover" style="display:none"><rect x="-31" y="-31" width="62" height="62" rx="6" fill="#ffe9d2"/><g id="miniart" transform="translate(-27 -27) scale(.587)"></g></g>
     <g id="splash" opacity="0"><path d="M-40-8C-30-24-18-20-16-8C-24 0-34 0-40-8Z" fill="#f0765a"/><path d="M-6-30C2-44 14-40 14-30C10-20 0-20-6-30Z" fill="#e9b04e"/><path d="M22-6C30-20 44-18 44-6C38 2 28 2 22-6Z" fill="#f0765a"/></g>
@@ -178,10 +194,12 @@ text{fill:#ffe9d2;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans
   </g>
   <g id="spark" opacity="0" pointer-events="none"><circle r="26" fill="none" stroke="#ffe9d2" stroke-width="3"/><circle r="6" fill="#ffe9d2"/></g>
 </svg>
+<div id="dim"></div>
 <button id="turn" type="button">Landscape</button>
 <button id="swap" type="button">Chipmunks</button>
 <button id="link" type="button">Connect Spotify</button>
 <div id="note" role="status"></div>
+<button id="demo" type="button">Show me: night</button>
 </div>
 
 <script>
@@ -194,8 +212,13 @@ const stage = $('stage'), calm = matchMedia('(prefers-reduced-motion:reduce)');
 const CLIENT_ID = '2ef432c83bba44dda343052be10ceddb';
 
 /* ---- settings to play with ---- */
-const SLEEP_AFTER = 14;   // seconds without touch before he nods off
+const SLEEP_AFTER = 180;   // seconds without touch before he nods off
 const LOOK_FOR    = 3.5;  // seconds he keeps looking at the spot after you let go
+const NIGHT_FROM = 23, NIGHT_TO = 7;   // hours: he wears a nightcap and the screen dims
+const NIGHT_DIM = .55;                 // 0 = no dimming, 1 = black
+const SURPRISE_EVERY = [25, 60];       // seconds between little surprises, picked at random in this range
+const DEMO = !CLIENT_ID;                     // shows the "Show me" button
+const LUNAR_NEW_YEAR = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03', '2031-01-23'];   // lantern: a week before to two weeks after
 const BPM = 92;
 // invented sample tracks, shown until Spotify is connected
 const TRACKS = [
@@ -228,26 +251,57 @@ function fit(el, text, max) {          // trim long names to the panel
 }
 function drawTrack() {
   const n = cur(), live = !!n.id;
-  $('labelart').textContent = '';
   if (live) {
     for (const g of ['art', 'miniart']) { $(g).textContent = ''; if (n.img) $(g).appendChild(picture(n.img, 0, 0, 92)); }
-    if (n.img) $('labelart').appendChild(picture(n.img, -34, -34, 68));
   } else {
     $('art').innerHTML = $('miniart').innerHTML = `<rect width="92" height="92" fill="${n.c[0]}"/><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.c[1]}"/><path d="M0 70C22 44 40 56 54 68S80 62 92 52V92H0Z" fill="${n.c[2]}"/><path d="M0 84C30 68 60 88 92 76V92H0Z" fill="${n.c[3]}"/>`;
   }
   fit($('title'), n.title, 200); fit($('artist'), n.artist, 200);
-  $('source').textContent = live ? 'On Spotify' : 'Sample track'; $('label').setAttribute('fill', n.c[0]);
+  $('source').textContent = live ? 'On Spotify' : 'Sample track';
+}
+function drawLabel() {
+  const n = cur(); $('labelart').textContent = ''; $('label').setAttribute('fill', n.c[0]);
+  if (n.img) $('labelart').appendChild(picture(n.img, -34, -34, 68));
 }
 // returns false while Spotify has not told us the next song yet
 function nextTrack() {
   if (linked()) { if (!pending) return false; live = pending; pending = null; song = live.start + now() - live.at; }
   else { track = (track + 1) % TRACKS.length; song = 0; }
-  drawTrack(); show(); return true;
+  drawTrack(); show(); changeRecord(); return true;
 }
 function drawBar() { $('bar').setAttribute('width', 200 * Math.min(1, song / cur().secs)); }
 
+/* ---- changing the record: old one off to the left, new one up from the right ----
+   swap.p runs 0 to 1; the label changes at .5, while both records are out of sight.
+   With wait on, he holds there until the next song is known. */
+const SWAP_SECONDS = 2.4;
+let swap = null;
+function changeRecord(wait) {
+  if (pond || calm.matches || !playing) { swap = null; drawLabel(); return; }
+  if (!swap) swap = {p: 0, wait: !!wait, held: 0, again: false};
+  else if (wait) return;
+  else if (swap.p > .5) swap.again = true;     // skipped again while the new record was on its way
+  else swap.wait = false;
+}
+const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+// where the record is: x, y, how far it is tilted up to face us, and which paw has it
+function recordAt(p) {
+  const off = p < .5, q = off ? p / .5 : (1 - p) / .5, side = off ? -1 : 1;
+  const lift = smooth((q - .16) / .38), away = smooth((q - .56) / .44);
+  return {x: -14 + side * (lift * 92 + away * 70), y: -35 - lift * 62 + away * 250, tilt: .27 + lift * .5, side, grip: smooth(q / .16), away};
+}
+function swapFrame(dt) {
+  if (!swap) return null;
+  const before = swap.p; swap.p += dt / SWAP_SECONDS;
+  if (before < .5 && swap.p >= .5) {
+    if (swap.wait && (swap.held += dt) < 5) swap.p = .4999; else { swap.wait = false; drawLabel(); }
+  }
+  if (swap.p >= 1) { if (swap.again) { swap = {p: 0, wait: false, held: 0, again: false}; } else { swap = null; return null; } }
+  return recordAt(swap.p);
+}
+
 /* ---- layout: beside each other in landscape, stacked in portrait ---- */
-let T = {x: 0, y: 0}, logX = 0, unit = 1, turned = false, wantWide = false;
+let edgeL = 0, edgeR = 0, T = {x: 0, y: 0}, logX = 0, unit = 1, turned = false, wantWide = false;
 try { wantWide = localStorage.getItem('tanuki-wide') === '1'; } catch (e) {}
 function layout() {
   // on an upright screen, "Landscape" turns the whole scene a quarter turn clockwise
@@ -261,13 +315,15 @@ function layout() {
   const a = w / h;
   let W, H, px, py;
   if (a > 1.2) { H = Math.max(375, 667 / a); W = H * a; T = {x: W / 2 - 110, y: H}; px = T.x + 200; py = H / 2 - 95; }
-  else { W = Math.max(400, 550 * a); H = W / a; T = {x: W / 2, y: H}; px = W / 2 - 100; py = Math.max(12, (H - 355 - 165) / 2); }
+  else { W = Math.max(400, 550 * a); H = W / a; T = {x: W / 2, y: H}; px = W / 2 - 100; py = Math.max(12, (H - 355 - 165) / 2) + (H > 700 ? 22 : 0); }
   unit = W / w;
   stage.setAttribute('viewBox', `0 0 ${W} ${H}`);
   $('bg').setAttribute('width', W); $('bg').setAttribute('height', H);
   $('tanuki').setAttribute('transform', `translate(${T.x} ${T.y})`);
   logX = T.x - (a > 1.2 ? 24 : 12);
   $('log').setAttribute('transform', `translate(${logX} ${T.y})`);
+  $('demo').style.top = a > 1.2 ? 'auto' : ''; $('demo').style.bottom = a > 1.2 ? '12px' : '';
+  edgeL = -T.x - 60; edgeR = W - T.x + 60;
   $('panel').setAttribute('transform', `translate(${px} ${py})`);
   let s = ''; for (let i = 0; i < 32; i++) {
     const x = (i * 97.3) % W, y = (i * 61.7) % (H - 90);
@@ -281,7 +337,7 @@ $('turn').addEventListener('click', () => { wantWide = !wantWide; try { localSto
 
 /* ---- state ---- */
 let awake = false, playing = false, held = false, target = null, lastTouch = -99, boop = -99, sparkAt = -99, song = 0;
-let open = 0, hy = -160, vy = 0, tilt = 7, gx = 0, gy = 0, phones = 0, spin = 0, nextBlink = 3, wander = {x: 0, y: 0}, nextWander = 0;
+let open = 0, hy = -160, vy = 0, tilt = 7, gx = 0, gy = 0, phones = 0, armUp = 0, spin = 0, nextBlink = 3, wander = {x: 0, y: 0}, nextWander = 0;
 
 function show() {
   $('moon').setAttribute('fill', playing ? cur().c[0] : awake ? '#f0765a' : '#9c4450');
@@ -291,7 +347,7 @@ function show() {
   $('smile').style.display = awake && !playing ? '' : 'none';
   $('grin').style.display = playing ? '' : 'none';
 }
-function wake() { if (!awake) { awake = true; if (!calm.matches) vy = -330; } lastTouch = now(); $('hint1').style.display = 'none'; show(); }
+function wake() { if (!awake) { awake = true; if (env.morning && !act && !calm.matches) nextAct = now() + 1.2; if (!calm.matches) vy = -330; } lastTouch = now(); $('hint1').style.display = 'none'; show(); }
 
 /* setPlaying moves the characters only; toggle and skip are what taps call */
 function setPlaying(on) {
@@ -303,7 +359,7 @@ function setPlaying(on) {
 function duck() { if (thief !== 'duck') { if (snack === 'thief') { snack = 'sleeper'; popAt = now(); } splashAt = now(); thiefGo('duck', now()); } }
 // what a tap does: act at once on screen, and tell Spotify if connected
 function toggle() { const on = !playing; if (linked()) { if (on && !live) { command('PUT', 'play'); wake(); return; } command('PUT', on ? 'play' : 'pause'); } setPlaying(on); }
-function skip() { if (linked()) command('POST', 'next'); if (pond) duck(); else if (!linked()) nextTrack(); }
+function skip() { if (linked()) command('POST', 'next'); if (pond) duck(); else if (linked()) changeRecord(true); else nextTrack(); }
 
 function look(e) {
   const q = turned ? {x: e.clientY * unit, y: (innerWidth - e.clientX) * unit} : {x: e.clientX * unit, y: e.clientY * unit};
@@ -315,16 +371,88 @@ stage.addEventListener('pointerdown', e => {
   held = true; look(e);
   if (playing && e.target.closest('#art')) { skip(); return; }
   if (pond) { pondTouch(e); return; }
-  wake();
-  if (e.target.closest('#deck')) toggle();
+  wake(); petted = 0;
+  if (e.target.closest('#deck')) { scratch = {x: target.x, y: target.y, moved: 0}; return; }   // a tap or a scratch: decided on release
+  if (e.target.closest('#head') || e.target.closest('#body')) {
+    const t = now(); pokes = pokes.filter(p => t - p < 4).concat(t);
+    if (pokes.length >= 5) { grumpyUntil = t + 5; awaySide = target.x > 0 ? -1 : 1; pokes = []; }
+  }
   if (e.target.closest('#nose')) boop = now();
 });
-stage.addEventListener('pointermove', e => { if (held) look(e); });
-for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { held = false; });
+stage.addEventListener('pointermove', e => {
+  if (!held) return;
+  const was = target; look(e); if (pond || !was) return;
+  const dx = target.x - was.x, d = Math.hypot(dx, target.y - was.y);
+  if (scratch) { scratch.moved += d; if (scratch.moved > 10) spin += dx * 1.6; return; }
+  if (Math.abs(target.x) < 120 && Math.abs(target.y - hy) < 100) { petted += d; if (petted > 110) { petUntil = now() + 1.2; grumpyUntil = 0; pokes = []; } }
+});
+addEventListener('pointerup', () => { held = false; if (scratch && scratch.moved <= 10) toggle(); scratch = null; });
+addEventListener('pointercancel', () => { held = false; scratch = null; });
 $('deck').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 document.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
 
+/* ---- moods and little surprises ---- */
+let petted = 0, petUntil = 0, pokes = [], grumpyUntil = 0, awaySide = 1, scratch = null;
+let env = {}, demo = null, act = null, nextAct = now() + 20, cupHold = 0, sneezed = false;
+const LASTS = {yawn: 2.8, sip: 3.6, leaf: 4.6, moth: 6, run: 3.6};
+const between = ([a, b]) => a + Math.random() * (b - a);
+function mood() {        // what the clock and calendar say, unless the demo button is asking for something
+  const d = new Date(), h = d.getHours(), is = (name, auto) => demo ? demo === name : auto;
+  const today = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const newYear = LUNAR_NEW_YEAR.some(x => { const [y, m, n] = x.split('-').map(Number), gap = Math.round((today - new Date(y, m - 1, n)) / 864e5); return gap >= -7 && gap <= 14; });
+  const night = NIGHT_FROM > NIGHT_TO ? h >= NIGHT_FROM || h < NIGHT_TO : h >= NIGHT_FROM && h < NIGHT_TO;
+  env = {night: is('night', night), morning: is('morning yawn', !night && h < 11), tea: is('tea', h >= 14 && h < 18), scarf: is('scarf', d.getMonth() === 11), lantern: is('lantern', newYear)};
+  for (const id of ['scarf', 'lantern']) $(id).style.display = env[id] ? '' : 'none';
+  $('cap').style.display = env.night ? '' : 'none';
+}
+function startAct(name) { act = {name, at: now()}; sneezed = false; }
+function pickAct() {
+  const list = ['run', 'moth'];
+  if (awake) { if (!env.night) list.push('leaf'); if (env.tea) list.push('sip', 'sip', 'sip'); if (env.morning || env.night) list.push('yawn', 'yawn'); }
+  startAct(list[Math.floor(Math.random() * list.length)]);
+}
+function props() { for (const id of ['loose', 'moth', 'runner']) $(id).style.display = 'none'; $('leaf').style.display = env.night ? 'none' : ''; }
+const mix = (a, b, k) => a + (b - a) * k;
+// moves the props for the current surprise; says where to look, and what lids, mouth and paws should do
+function actFrame(t, busy, m) {
+  if (!act && t > nextAct) { nextAct = t + between(SURPRISE_EVERY); if (m && !busy && !demo) pickAct(); }
+  if (act && ((busy && act.name !== 'run') || t - act.at > LASTS[act.name])) { act = null; props(); }
+  const out = {look: null, lid: null, mouth: null, L: null, R: null, cup: 0};
+  if (!act) return out;
+  const q = (t - act.at) / LASTS[act.name], n = act.name;
+  if (n === 'yawn') { const o = Math.sin(Math.PI * Math.min(1, q * 1.1)); out.mouth = 'yawn'; out.lid = o > .35 ? 0 : .7; $('yawn').setAttribute('transform', `translate(0 58) scale(${.5 + o * .5} ${Math.max(.08, o)})`); }
+  if (n === 'sip') { out.cup = smooth(q / .25) * smooth((1 - q) / .25); if (out.cup > .85) out.lid = 0; }
+  if (n === 'leaf') {
+    const f = Math.min(1, q / .55), back = smooth((q - .72) / .26), top = hy - 84;
+    const x = mix(-72 * smooth(f) + Math.sin(f * 11) * 34 * (1 - f), 0, back), y = mix(mix(top, -126, f), top, back);
+    $('leaf').style.display = 'none'; $('loose').style.display = ''; $('loose').setAttribute('transform', `translate(${x} ${y}) rotate(${Math.sin(f * 11) * 38 * (1 - f)})`);
+    out.look = {x, y}; out.L = {x, y: y + 6, g: smooth((q - .32) / .2) * smooth((1 - q) / .1)};
+  }
+  if (n === 'moth') {
+    const come = smooth(q / .36), go = smooth((q - .76) / .24), nx = gx * 25, ny = hy + 16 + gy * 9;
+    const x = mix(mix(210, nx, come), -230, go) + Math.sin(t * 7) * 16 * (1 - come + go), y = mix(mix(-370, ny, come), -390, go) + Math.sin(t * 9) * 12 * (1 - come + go);
+    $('moth').style.display = ''; $('moth').setAttribute('transform', `translate(${x} ${y}) scale(1.3) rotate(${Math.sin(t * 5) * 10 * (1 - come + go)})`);
+    $('wings').setAttribute('transform', `scale(${come === 1 && !go ? .75 + Math.sin(t * 5) * .25 : .35 + Math.abs(Math.sin(t * 26)) * .65} 1)`);
+    out.look = {x, y};
+    if (q > .66 && q < .76) { out.lid = .2; out.mouth = 'yawn'; $('yawn').setAttribute('transform', 'translate(0 58) scale(.6 .5)'); }
+    if (q >= .76) { if (!sneezed) { sneezed = true; vy += 420; } if (q < .8) out.lid = 0; else if (!awake) out.lid = q < .95 ? .9 : 0; }
+  }
+  if (n === 'run') {
+    const x = mix(edgeR, edgeL, q); $('runner').style.display = '';
+    $('runner').setAttribute('transform', `translate(${x} ${-34 - Math.abs(Math.sin(t * 13)) * 13}) rotate(${Math.sin(t * 13) * 7})`); out.look = {x, y: -40};
+  }
+  return out;
+}
+const SHOWS = ['night', 'morning yawn', 'tea', 'leaf', 'moth', 'Kinako', 'scarf', 'lantern'];
+$('demo').addEventListener('click', () => {
+  const i = demo ? SHOWS.indexOf(demo) + 1 : 0; demo = SHOWS[i] || null; act = null;
+  $('demo').textContent = i + 1 < SHOWS.length ? 'Show me: ' + SHOWS[i + 1] : demo ? 'Back to normal' : 'Show me: ' + SHOWS[0];
+  mood(); props(); wake(); target = null; grumpyUntil = 0;
+  const a = {'morning yawn': 'yawn', tea: 'sip', leaf: 'leaf', moth: 'moth', Kinako: 'run'}[demo]; if (a) startAct(a);
+});
+
 function clock() {
+  mood();
   const d = new Date(), t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   $('clock').textContent = $('clock2').textContent = t;
   $('date').textContent = d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'short'});
@@ -333,7 +461,10 @@ clock(); setInterval(clock, 1000);
 
 /* ---- second scene: Mochi and Kinako ---- */
 function setScene(p) {
+  swap = null; drawLabel();
   pond = p; target = null; shownAt = now();
+  act = null; props(); $('carry').style.display = 'none'; $('reach').style.display = '';   // Kinako also visits the tanuki's desk
+  $('demo').style.display = DEMO && !p ? '' : 'none';
   $('tanuki').style.display = p ? 'none' : ''; $('log').style.display = p ? '' : 'none';
   $('swap').textContent = p ? 'Tanuki DJ' : 'Chipmunks';
   $('hint1').textContent = p ? 'Kinako wants that chestnut.' : 'Touch anywhere to wake him.';
@@ -345,7 +476,8 @@ function setScene(p) {
 $('swap').addEventListener('click', () => { setScene(!pond); try { localStorage.setItem('tanuki-scene', pond ? 'pond' : 'dj'); } catch (e) {} });
 function buttons(t) {
   const on = t - Math.max(shownAt, lastTouch) < 8;
-  for (const b of [$('turn'), $('swap')]) { b.style.opacity = on ? 1 : 0; b.style.pointerEvents = on ? '' : 'none'; }
+  $('dim').style.opacity = env.night && t - lastTouch > (demo ? 2 : 10) ? NIGHT_DIM : 0;
+  for (const b of [$('turn'), $('swap'), $('demo')]) { b.style.opacity = on ? 1 : 0; b.style.pointerEvents = on ? '' : 'none'; }
 }
 const makeEyes = (id, spots, r) => {
   $(id).innerHTML = spots.map(([x, y]) => `<g transform="translate(${x} ${y})"><g class="open"><circle r="${r}" fill="#fff6e8"/><g class="pupil"><circle r="${r * .66}" fill="#271a1e"/><circle cx="${-r * .22}" cy="${-r * .25}" r="${r * .24}" fill="#fff"/></g></g><path class="shut" d="M${-r * .8} 0C${-r * .4} ${r * .55} ${r * .4} ${r * .55} ${r * .8} 0" fill="none" stroke="#33242a" stroke-width="4" stroke-linecap="round"/></g>`).join('');
@@ -441,7 +573,7 @@ let prev = now();
 function frame() {
   requestAnimationFrame(frame);
   const t = now();
-  if (!pond && !awake && t - prev < .045) return;          // fewer frames while asleep: cooler, less battery
+  if (!pond && !awake && !act && t - prev < .045) return;          // fewer frames while asleep: cooler, less battery
   const dt = Math.min(.05, t - prev), m = calm.matches ? 0 : 1; prev = t;
   const ease = k => 1 - Math.exp(-k * dt), quiet = t - lastTouch;
   if (pond) { pondFrame(t, dt, m, ease); buttons(t); $('spark').setAttribute('opacity', held ? .9 : 1 - Math.min(1, (t - sparkAt) / .7)); return; }
@@ -449,11 +581,14 @@ function frame() {
   if (held) lastTouch = t;
   if (awake && !playing && quiet > SLEEP_AFTER) { awake = false; target = null; show(); }
   const looking = target && (held || quiet < LOOK_FOR), drowsy = awake && !playing && quiet > SLEEP_AFTER - 5;
-  const booped = t - boop < .9;
+  const booped = t - boop < .9, rec = swapFrame(dt), petting = awake && t < petUntil, grumpy = awake && t < grumpyUntil && !petting;
+  const a = actFrame(t, !!rec || held || grumpy || petting, m);
+  const eyeOn = grumpy ? {x: awaySide * 400, y: hy - 40} : looking ? target : rec ? {x: rec.x, y: Math.min(-20, rec.y)} : awake ? a.look : null;
 
   // eyelids
-  let want = !awake ? 0 : booped ? .3 : drowsy ? .42 : playing && !looking ? .72 : 1;
+  let want = !awake ? 0 : booped ? .3 : drowsy ? .42 : playing && !eyeOn ? .72 : 1;
   if (awake && t > nextBlink) { if (t > nextBlink + .13) nextBlink = t + 2 + Math.random() * 4; else want = 0; }
+  if (petting) want = 0; else if (grumpy) want = Math.min(want, .6); else if (a.lid !== null) want = a.lid;
   open += (want - open) * ease(want === 0 && awake ? 45 : awake ? 16 : 4);
 
   // head height is a spring, so waking gives a little startled hop
@@ -465,7 +600,7 @@ function frame() {
   if (t > nextWander) { nextWander = t + 1.5 + Math.random() * 3; wander = Math.random() < .5 ? {x: 0, y: 0} : {x: (Math.random() * 2 - 1) * .6, y: (Math.random() * 2 - 1) * .35}; }
   let hx = 0, hz = 0;
   if (awake) {
-    if (looking) { hx = Math.max(-1, Math.min(1, target.x / 210)); hz = Math.max(-1, Math.min(1, (target.y - hy) / 170)); }
+    if (eyeOn) { hx = Math.max(-1, Math.min(1, eyeOn.x / 210)); hz = Math.max(-1, Math.min(1, (eyeOn.y - hy) / 170)); }
     else if (!drowsy) { hx = wander.x * .5 * m; hz = wander.y * .5 * m; }
   }
   gx += (hx - gx) * ease(9); gy += (hz - gy) * ease(9);
@@ -478,16 +613,18 @@ function frame() {
   $('earL').setAttribute('transform', `translate(${-gx * 5} ${-gy * 4})`);
   $('earR').setAttribute('transform', `translate(${-gx * 5} ${-gy * 4})`);
   $('leaf').setAttribute('transform', `rotate(${-tilt * 1.2 + vy * .03} 0 -84)`);
-  const brow = awake ? (looking ? -7 : 0) : 5;
-  $('browL').setAttribute('transform', `translate(0 ${brow})`); $('browR').setAttribute('transform', `translate(0 ${brow})`);
-  $('blush').setAttribute('opacity', booped ? .9 : playing ? .55 : 0);
+  const brow = grumpy ? 9 : awake ? (looking || petting ? -7 : 0) : 5, frownBy = grumpy ? 34 : 0;
+  $('browL').setAttribute('transform', `translate(0 ${brow}) rotate(${frownBy} -44 -34)`); $('browR').setAttribute('transform', `translate(0 ${brow}) rotate(${-frownBy} 44 -34)`);
+  const mouth = a.mouth || (!awake ? 'snore' : grumpy ? 'frown' : a.cup > .5 ? '' : playing ? 'grin' : 'smile');
+  for (const id of ['snore', 'smile', 'grin', 'frown', 'yawn']) $(id).style.display = id === mouth ? '' : 'none';
+  $('blush').setAttribute('opacity', booped || petting ? .9 : grumpy ? 0 : playing ? .55 : 0);
 
   // each eye aims separately, so he goes cross-eyed at his own nose
   const r = tilt * Math.PI / 180;
   eyes.forEach(e => {
     let x = wander.x * 7 * m, y = wander.y * 7 * m;
-    if (looking) {
-      const dx0 = target.x - gx * 13, dy0 = target.y - hy - bob;
+    if (eyeOn) {
+      const dx0 = eyeOn.x - gx * 13, dy0 = eyeOn.y - hy - bob;
       const dx = dx0 * Math.cos(r) + dy0 * Math.sin(r) - e.x - gx * 12, dy = -dx0 * Math.sin(r) + dy0 * Math.cos(r) - 6 - gy * 9;
       const d = Math.hypot(dx, dy) || 1, k = Math.min(8.5, d / 4); x = dx / d * k; y = dy / d * k;
     }
@@ -498,13 +635,30 @@ function frame() {
   });
 
   // headphones, record, paws
+  armUp += ((rec ? 1 : 0) - armUp) * ease(14);
   phones += ((playing ? 1 : 0) - phones) * ease(9);
   $('phones').setAttribute('transform', `translate(0 ${(1 - phones) * -90})`); $('phones').setAttribute('opacity', phones < .02 ? 0 : phones);
-  if (playing) { spin = (spin + dt * 200 * (m || .15)) % 360; song += dt; if (song >= cur().secs) nextTrack(); drawBar(); }
+  if (playing) { if (!rec && !(scratch && scratch.moved > 10)) spin = (spin + dt * 200 * (m || .15)) % 360; song += dt; if (song >= cur().secs) nextTrack(); drawBar(); }
+  $('lp').setAttribute('transform', rec ? `translate(${rec.x} ${rec.y}) scale(1 ${rec.tilt})` : 'translate(-14 -35) scale(1 .27)');
   $('disc').setAttribute('transform', `rotate(${spin})`);
-  $('arm').setAttribute('transform', `rotate(${(1 - phones) * -28} 112 -48)`);
-  $('pawL').setAttribute('cy', -74 - (playing ? Math.max(0, Math.sin(beat)) * 9 * m : 0));
-  $('pawR').setAttribute('cy', -74 - (playing ? Math.max(0, -Math.sin(beat)) * 9 * m : 0));
+  $('arm').setAttribute('transform', `rotate(${Math.max(1 - phones, armUp) * -28} 112 -48)`);
+  // the paw on that side takes the record by its edge; the other keeps the beat
+  for (const [id, side] of [['pawL', -1], ['pawR', 1]]) {
+    const tapY = -74 - (playing ? Math.max(0, -side * Math.sin(beat)) * 9 * m : 0);
+    let to = {x: 0, y: 0, g: 0};
+    if (rec) { if (rec.side === side) to = {x: rec.x + side * 88, y: rec.y + 6, g: rec.grip}; }
+    else if (scratch && scratch.moved > 10) { if (side === 1) to = {x: Math.max(-90, Math.min(70, target.x)), y: -42, g: 1}; }
+    else if (side === -1 && a.L) to = a.L;
+    else if (side === 1 && a.cup) to = {x: mix(112, gx * 25 + 20, a.cup), y: mix(-80, hy + 72, a.cup), g: Math.min(1, a.cup * 4)};
+    $(id).setAttribute('cx', mix(side * 146, to.x, to.g)); $(id).setAttribute('cy', mix(tapY, to.y, to.g));
+  }
+
+  // tea, lantern, hearts
+  $('cup').style.display = (env.tea || a.cup) && awake ? '' : 'none';
+  $('cup').setAttribute('transform', `translate(${mix(98, gx * 25, a.cup)} ${mix(-84, hy + 74, a.cup)}) rotate(${-a.cup * 12})`);
+  $('steam').setAttribute('transform', `translate(${Math.sin(t * 2) * 2 * m} ${-Math.abs(Math.sin(t)) * 3 * m})`); $('steam').setAttribute('opacity', a.cup > .4 ? 0 : .6);
+  if (env.lantern) $('lantern').setAttribute('transform', `translate(-172 -292) rotate(${Math.sin(t * 1.1) * 4 * m} 0 -120)`);
+  Array.from($('hearts').children).forEach((h, i) => { const p = (t * .6 + i / 3) % 1; h.setAttribute('transform', `translate(${(i - 1) * 62 + Math.sin(p * 7) * 6} ${hy - 78 - p * 62}) scale(${.8 + p * .5})`); h.setAttribute('opacity', petting ? Math.sin(p * Math.PI) : 0); });
 
   zs.forEach((z, i) => { const p = m ? (t * .28 + i / 3) % 1 : .3 + i * .25; z.setAttribute('transform', `translate(${98 + p * 62} ${-232 - p * 100})`); z.setAttribute('opacity', awake ? 0 : Math.sin(p * Math.PI)); });
   buttons(t);
@@ -538,7 +692,7 @@ async function askToken(fields) {
   auth = {access: d.access_token, refresh: d.refresh_token || (auth && auth.refresh), until: Date.now() + (d.expires_in - 60) * 1000};
   store.set(KEY, auth);
 }
-function signedOut() { auth = null; live = pending = null; store.set(KEY, null); showLink(); if (playing) setPlaying(false); drawTrack(); note('Spotify signed out. Tap Connect Spotify.'); }
+function signedOut() { auth = null; live = pending = null; store.set(KEY, null); showLink(); if (playing) setPlaying(false); drawTrack(); swap = null; drawLabel(); note('Spotify signed out. Tap Connect Spotify.'); }
 async function finishSignIn() {
   const q = new URLSearchParams(location.search), saved = store.get(KEY + '-login');
   if (!q.has('code') && !q.has('error')) return;
@@ -610,7 +764,7 @@ function tint(n, url) {
     const hi = Math.max(R, G, B), lo = Math.min(R, G, B), d = hi - lo, l = (hi + lo) / 2;
     const h = !d ? 0 : hi === R ? ((G - B) / d + 6) % 6 : hi === G ? (B - R) / d + 2 : (R - G) / d + 4, s = !d ? 0 : d / (1 - Math.abs(2 * l - 1));
     n.c = [`hsl(${Math.round(h * 60)},${Math.round(Math.min(.75, s) * 100)}%,${Math.round(Math.max(.52, Math.min(.72, l)) * 100)}%)`];
-    if (live === n) { $('label').setAttribute('fill', n.c[0]); show(); }
+    if (live === n) { if (!swap) $('label').setAttribute('fill', n.c[0]); show(); }
   } catch (e) {} };
   im.src = url;
 }
@@ -618,7 +772,7 @@ $('link').addEventListener('click', signIn);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pollIn(0); });
 finishSignIn().then(() => { showLink(); pollIn(0); });
 
-drawTrack(); setScene(false); show();
+drawTrack(); drawLabel(); setScene(false); show();
 try { if (localStorage.getItem('tanuki-scene') === 'pond') setScene(true); } catch (e) {}
 requestAnimationFrame(frame);
 }
